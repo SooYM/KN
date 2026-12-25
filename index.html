@@ -1,43 +1,40 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>For You ♥</title>
-  <meta name="description" content="A little interactive confession letter — a blooming rose, a secret box, an envelope, and words from the heart." />
+  <title>故事的开头</title>
+  <meta name="description" content="可以把我们一起出去玩改成我们去约会吗" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-white: #fffdfd;
-      --bg-blush: #fff1f6;
-      --bg-pink: #ffdbe8;
-      --bg-rose: #f6c2d6;
+      /* Desaturated white & dusty-rose palette */
+      --bg-alabaster: #fcfaf9;
+      --bg-mist: #f4ecee;
+      --bg-blush: #eadde0;
+      --bg-mauve: #ddcbd0;
 
-      --rose-deep: #8c1d43;
-      --rose-mid: #d44d7a;
-      --rose-soft: #f28fb1;
-      --rose-petal: #ffd0e0;
-      --rose-gold: #d99aa9;
-      --rose-gold-bright: #f2c4cf;
+      --rose-ink: #6e3b4a;
+      --rose-mid: #9c6272;
+      --rose-dust: #be929e;
+      --rose-soft: #dbc2c9;
+      --rose-pale: #efe2e6;
 
-      --ink: #472030;
-      --ink-soft: #7c4b60;
+      --ink: #38272c;
+      --ink-soft: #6f5960;
       --white: #ffffff;
-      --paper: #fffcfa;
-      --paper-shade: #f7ecf0;
+      --paper: #fdfcfb;
 
-      --box-size: clamp(174px, 44vw, 232px);
+      --box-size: clamp(174px, 44vw, 230px);
       --box-half: calc(var(--box-size) / 2);
 
-      --env-w: clamp(260px, 72vw, 360px);
+      --env-w: clamp(264px, 74vw, 368px);
       --env-h: calc(var(--env-w) * 0.65);
 
-      --font-ui: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-display: 'Cormorant Garamond', 'Palatino Linotype', Georgia, serif;
-      --font-body: 'Lora', Georgia, serif;
-      --font-script: 'Pinyon Script', 'Snell Roundhand', cursive;
+      --font-serif: 'Noto Serif SC', 'Songti SC', 'STSong', 'PingFang SC', Georgia, serif;
+      --font-sans: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
     }
 
     *, *::before, *::after {
@@ -51,32 +48,21 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: var(--bg-blush);
+      background: var(--bg-mist);
       color: var(--ink);
-      font-family: var(--font-ui);
+      font-family: var(--font-sans);
       user-select: none;
       -webkit-user-select: none;
       touch-action: none;
     }
 
-    /* ============ DREAMY WHITE & PINK LOVE BACKGROUND ============ */
+    /* ============ SOFT ALABASTER & DUSTY-ROSE STAGE ============ */
     .stage {
       position: fixed;
       inset: 0;
       overflow: hidden;
       background:
-        radial-gradient(ellipse 85% 65% at 50% 24%, #ffffff 0%, #fff4f8 38%, #ffe1ec 74%, #f7c6d9 100%);
-    }
-
-    .stage::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at 18% 20%, rgba(255, 255, 255, 0.85) 0%, transparent 42%),
-        radial-gradient(circle at 82% 76%, rgba(244, 148, 184, 0.25) 0%, transparent 48%);
-      z-index: 0;
+        radial-gradient(ellipse 88% 68% at 50% 22%, #fdfcfc 0%, #f5eeef 42%, #e9dce0 76%, #dccad0 100%);
     }
 
     #petalCanvas {
@@ -92,23 +78,20 @@
       position: fixed;
       left: 50%;
       top: 48%;
-      width: min(86vw, 560px);
-      height: min(86vw, 560px);
-      transform: translate(-50%, -50%) scale(0.76);
+      width: min(86vw, 540px);
+      height: min(86vw, 540px);
+      transform: translate(-50%, -50%) scale(0.78);
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.88) 0%, rgba(255, 198, 220, 0.36) 44%, transparent 72%);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(214, 182, 192, 0.28) 46%, transparent 72%);
       pointer-events: none;
       opacity: 0;
       transition: opacity 1.1s ease, transform 1.2s ease;
       z-index: 2;
     }
-    .center-aura.visible {
-      opacity: 1;
-      transform: translate(-50%, -50%) scale(1);
-    }
+    .center-aura.visible { opacity: 1; transform: translate(-50%, -50%) scale(1); }
     .center-aura.radiant {
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.96) 0%, rgba(255, 174, 206, 0.56) 44%, transparent 74%);
-      transform: translate(-50%, -50%) scale(1.24);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.96) 0%, rgba(204, 162, 174, 0.42) 48%, transparent 74%);
+      transform: translate(-50%, -50%) scale(1.22);
     }
 
     /* ============ TOP-RIGHT MINIMAL CONTROLS ============ */
@@ -125,31 +108,23 @@
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      border: 1px solid rgba(212, 77, 122, 0.25);
-      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(156, 98, 114, 0.26);
+      background: rgba(255, 253, 253, 0.8);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      color: var(--rose-deep);
+      color: var(--rose-ink);
       display: grid;
       place-items: center;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(176, 72, 110, 0.12);
+      box-shadow: 0 5px 16px rgba(96, 56, 68, 0.1);
       transition: transform 0.2s ease, background 0.22s ease, border-color 0.22s ease;
     }
-    .icon-btn:hover {
-      background: #ffffff;
-      border-color: rgba(212, 77, 122, 0.52);
-      transform: scale(1.06);
-    }
+    .icon-btn:hover { background: #ffffff; border-color: rgba(156, 98, 114, 0.48); transform: scale(1.06); }
     .icon-btn:active { transform: scale(0.94); }
     .icon-btn svg {
-      width: 17px;
-      height: 17px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+      width: 17px; height: 17px;
+      stroke: currentColor; fill: none; stroke-width: 1.75;
+      stroke-linecap: round; stroke-linejoin: round;
     }
 
     /* ============ GUIDANCE PROMPT PILL ============ */
@@ -163,57 +138,44 @@
       gap: 10px;
       padding: 11px 22px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.86);
-      border: 1px solid rgba(212, 77, 122, 0.28);
+      background: rgba(255, 253, 253, 0.88);
+      border: 1px solid rgba(156, 98, 114, 0.28);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      color: var(--rose-deep);
-      font-family: var(--font-ui);
-      font-size: clamp(13px, 3vw, 14.5px);
-      font-weight: 500;
-      letter-spacing: 0.02em;
+      color: var(--rose-ink);
+      font-family: var(--font-sans);
+      font-size: clamp(13px, 3vw, 14px);
+      font-weight: 400;
+      letter-spacing: 0.06em;
       white-space: nowrap;
       pointer-events: none;
       opacity: 0;
-      box-shadow: 0 12px 32px rgba(164, 62, 102, 0.16);
-      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 10px 28px rgba(96, 56, 68, 0.14);
+      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
       z-index: 65;
     }
-    .prompt.visible {
-      opacity: 1;
-      transform: translate(-50%, 0);
-    }
+    .prompt.visible { opacity: 1; transform: translate(-50%, 0); }
     .prompt.accent {
       background: #ffffff;
-      border-color: rgba(212, 77, 122, 0.62);
-      box-shadow: 0 14px 36px rgba(212, 77, 122, 0.24), 0 0 0 4px rgba(255, 198, 220, 0.45);
+      border-color: rgba(156, 98, 114, 0.56);
+      box-shadow: 0 12px 32px rgba(110, 59, 74, 0.18), 0 0 0 4px rgba(219, 194, 201, 0.42);
     }
-    .prompt-icon {
-      display: inline-flex;
-      width: 18px;
-      height: 18px;
-      color: var(--rose-mid);
-    }
+    .prompt-icon { display: inline-flex; width: 17px; height: 17px; color: var(--rose-mid); }
     .prompt-icon svg {
-      width: 18px;
-      height: 18px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.9;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+      width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.85;
+      stroke-linecap: round; stroke-linejoin: round;
     }
     @keyframes orbitWiggle {
       0%, 100% { transform: translateX(-3px) rotate(-12deg); }
       50% { transform: translateX(3px) rotate(12deg); }
     }
     @keyframes arrowLift {
-      0%, 100% { transform: translateY(3px); opacity: 0.7; }
+      0%, 100% { transform: translateY(3px); opacity: 0.65; }
       50% { transform: translateY(-4px); opacity: 1; }
     }
     @keyframes pulseDot {
-      0%, 100% { transform: scale(0.86); opacity: 0.7; }
-      50% { transform: scale(1.18); opacity: 1; }
+      0%, 100% { transform: scale(0.86); opacity: 0.68; }
+      50% { transform: scale(1.16); opacity: 1; }
     }
     .anim-orbit { animation: orbitWiggle 1.7s ease-in-out infinite; }
     .anim-lift { animation: arrowLift 1.25s ease-in-out infinite; }
@@ -223,41 +185,37 @@
     .opening-title {
       position: fixed;
       left: 50%;
-      top: clamp(38px, 8vh, 72px);
+      top: clamp(36px, 8vh, 68px);
       transform: translate(-50%, -10px);
       text-align: center;
       pointer-events: none;
       z-index: 6;
       opacity: 0;
-      transition: opacity 1.1s ease, transform 1.1s ease;
+      transition: opacity 1.15s ease, transform 1.15s ease;
     }
-    .opening-title.visible {
-      opacity: 1;
-      transform: translate(-50%, 0);
-    }
+    .opening-title.visible { opacity: 1; transform: translate(-50%, 0); }
     .opening-title .eyebrow {
-      font-family: var(--font-ui);
+      font-family: var(--font-sans);
       font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
+      letter-spacing: 0.34em;
       color: var(--rose-mid);
-      margin-bottom: 4px;
+      margin-bottom: 8px;
     }
     .opening-title .main {
-      font-family: var(--font-script);
-      font-size: clamp(38px, 8.6vw, 58px);
-      color: var(--rose-deep);
-      line-height: 1.06;
-      text-shadow: 0 2px 18px rgba(255, 255, 255, 0.9);
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 5.4vw, 34px);
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      color: var(--rose-ink);
+      line-height: 1.3;
     }
 
-    /* ============ STEP 1: LUSH REALISTIC ROSE & GLASS VASE ============ */
-    .rose-layer {
+    /* ============ STEP 1: DUSTY-ROSE BOUQUET IN CLEAR VASE ============ */
+    .bouquet-layer {
       position: fixed;
       left: 50%;
       bottom: 0;
-      width: min(94vw, 410px);
+      width: min(94vw, 440px);
       height: min(82vh, 620px);
       transform: translateX(-50%);
       pointer-events: none;
@@ -267,126 +225,94 @@
       justify-content: center;
       transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.2s ease, filter 1.2s ease;
     }
-    .rose-layer.receded {
+    .bouquet-layer.receded {
       opacity: 0.28;
-      transform: translateX(-50%) translateY(34px) scale(0.84);
-      filter: blur(2.2px);
+      transform: translateX(-50%) translateY(36px) scale(0.84);
+      filter: blur(2.4px);
     }
-    .rose-layer.hidden {
+    .bouquet-layer.hidden {
       opacity: 0;
       transform: translateX(-50%) translateY(64px) scale(0.8);
     }
 
-    #roseSvg {
+    #bouquetSvg {
       width: 100%;
       height: 100%;
       overflow: visible;
-      filter: drop-shadow(0 18px 34px rgba(154, 52, 92, 0.16));
+      filter: drop-shadow(0 16px 30px rgba(92, 52, 64, 0.14));
     }
 
-    .vase-group {
+    /* Vase rises first */
+    .vase-anim {
       opacity: 0;
-      transform: translateY(34px);
+      transform: translateY(28px);
       transition: opacity 0.85s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .rose-layer.mounted .vase-group {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .bouquet-layer.mounted .vase-anim { opacity: 1; transform: translateY(0); }
 
-    .stem-path {
+    /* Stems grow straight upward (NO conflicting transform attribute on stems!) */
+    .stem-draw {
       stroke-dasharray: 420;
       stroke-dashoffset: 420;
-      transition: stroke-dashoffset 2s cubic-bezier(0.25, 0.65, 0.25, 1);
+      transition: stroke-dashoffset 1.85s cubic-bezier(0.24, 0.65, 0.25, 1);
     }
-    .rose-layer.blooming .stem-path {
-      stroke-dashoffset: 0;
-    }
+    .bouquet-layer.blooming .stem-draw { stroke-dashoffset: 0; }
+    .bouquet-layer.blooming .stem-draw.s1 { transition-delay: 0.08s; }
+    .bouquet-layer.blooming .stem-draw.s2 { transition-delay: 0.22s; }
+    .bouquet-layer.blooming .stem-draw.s3 { transition-delay: 0.30s; }
+    .bouquet-layer.blooming .stem-draw.s4 { transition-delay: 0.38s; }
+    .bouquet-layer.blooming .stem-draw.s5 { transition-delay: 0.46s; }
+    .bouquet-layer.blooming .stem-draw.s6 { transition-delay: 0.56s; }
+    .bouquet-layer.blooming .stem-draw.s7 { transition-delay: 0.62s; }
 
-    .thorn {
+    /* CRITICAL FIX: Every animated group sits INSIDE a positioned outer <g transform="translate(x,y)">
+       so the inner .bloom-anim / .foliage-anim has NO SVG transform attribute and scales
+       cleanly right at local (0, 0) — ZERO detached flowers on any browser! */
+    .foliage-anim {
       opacity: 0;
-      transition: opacity 0.45s ease;
+      transform: scale(0.05);
+      transform-origin: 0px 0px;
+      transition: opacity 0.65s ease, transform 1.05s cubic-bezier(0.2, 1, 0.3, 1);
     }
-    .rose-layer.blooming .thorn-1 { opacity: 1; transition-delay: 0.72s; }
-    .rose-layer.blooming .thorn-2 { opacity: 1; transition-delay: 1.05s; }
-    .rose-layer.blooming .thorn-3 { opacity: 1; transition-delay: 1.38s; }
+    .bouquet-layer.blooming .foliage-anim { opacity: 1; transform: scale(1); }
+    .bouquet-layer.blooming .foliage-anim.f1 { transition-delay: 0.85s; }
+    .bouquet-layer.blooming .foliage-anim.f2 { transition-delay: 0.98s; }
+    .bouquet-layer.blooming .foliage-anim.f3 { transition-delay: 1.1s; }
+    .bouquet-layer.blooming .foliage-anim.f4 { transition-delay: 1.22s; }
+    .bouquet-layer.blooming .foliage-anim.f5 { transition-delay: 1.32s; }
 
-    .leaf-cluster {
+    .bloom-anim {
       opacity: 0;
-      transform-box: fill-box;
-      transform: scale(0.08) rotate(-18deg);
-      transform-origin: 100% 60%;
-      transition: opacity 0.65s ease, transform 1.15s cubic-bezier(0.2, 1, 0.3, 1);
+      transform: scale(0.05);
+      transform-origin: 0px 0px;
+      transition: opacity 0.6s ease, transform 1.25s cubic-bezier(0.18, 1.08, 0.3, 1);
     }
-    .leaf-cluster.right {
-      transform-origin: 0% 60%;
-      transform: scale(0.08) rotate(18deg);
-    }
-    .rose-layer.blooming .leaf-cluster.l1 { opacity: 1; transform: scale(1) rotate(0deg); transition-delay: 0.82s; }
-    .rose-layer.blooming .leaf-cluster.l2 { opacity: 1; transform: scale(1) rotate(0deg); transition-delay: 1.14s; }
-    .rose-layer.blooming .leaf-cluster.l3 { opacity: 1; transform: scale(1) rotate(0deg); transition-delay: 1.42s; }
+    .bouquet-layer.blooming .bloom-anim { opacity: 1; transform: scale(1); }
+    .bouquet-layer.blooming .bloom-anim.b1 { transition-delay: 1.35s; } /* Center hero */
+    .bouquet-layer.blooming .bloom-anim.b2 { transition-delay: 1.56s; } /* Upper left */
+    .bouquet-layer.blooming .bloom-anim.b3 { transition-delay: 1.72s; } /* Upper right */
+    .bouquet-layer.blooming .bloom-anim.b4 { transition-delay: 1.90s; } /* Lower left */
+    .bouquet-layer.blooming .bloom-anim.b5 { transition-delay: 2.04s; } /* Lower right */
+    .bouquet-layer.blooming .bloom-anim.b6 { transition-delay: 2.18s; } /* Bud left */
+    .bouquet-layer.blooming .bloom-anim.b7 { transition-delay: 2.28s; } /* Bud right */
 
-    .rose-head {
-      transform-box: fill-box;
-      transform-origin: 50% 92%;
-      transform: scale(0.06) translateY(28px);
+    .babys-breath {
       opacity: 0;
-      transition: transform 1.35s cubic-bezier(0.18, 1, 0.3, 1) 1.5s, opacity 0.65s ease 1.45s;
+      transition: opacity 0.9s ease 2.2s;
     }
-    .rose-layer.blooming .rose-head {
-      transform: scale(1) translateY(0);
-      opacity: 1;
+    .bouquet-layer.blooming .babys-breath { opacity: 1; }
+
+    /* Gentle breathing sway anchored cleanly at vase neck (210px, 470px) */
+    .bouquet-sway {
+      transform-origin: 210px 470px;
+      animation: bouquetSway 6.8s ease-in-out infinite;
+    }
+    @keyframes bouquetSway {
+      0%, 100% { transform: rotate(-0.8deg); }
+      50% { transform: rotate(0.9deg); }
     }
 
-    /* Individual petal ring unfurling for a lifelike rose bloom */
-    .rose-ring-outer {
-      transform-box: fill-box;
-      transform-origin: 50% 82%;
-      transform: scale(0.42);
-      transition: transform 1.6s cubic-bezier(0.18, 0.92, 0.28, 1) 1.92s;
-    }
-    .rose-ring-mid {
-      transform-box: fill-box;
-      transform-origin: 50% 80%;
-      transform: scale(0.48);
-      transition: transform 1.45s cubic-bezier(0.18, 0.92, 0.28, 1) 2.2s;
-    }
-    .rose-ring-inner {
-      transform-box: fill-box;
-      transform-origin: 50% 72%;
-      transform: scale(0.55);
-      transition: transform 1.3s cubic-bezier(0.22, 1, 0.36, 1) 2.48s;
-    }
-    .rose-sepals {
-      transform-box: fill-box;
-      transform-origin: 50% 10%;
-      transform: scale(0.25);
-      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) 1.65s;
-    }
-    .rose-layer.blooming .rose-ring-outer,
-    .rose-layer.blooming .rose-ring-mid,
-    .rose-layer.blooming .rose-ring-inner,
-    .rose-layer.blooming .rose-sepals {
-      transform: scale(1);
-    }
-
-    .rose-sway {
-      transform-box: fill-box;
-      transform-origin: 50% 94%;
-      animation: gentleSway 6.2s ease-in-out infinite;
-    }
-    @keyframes gentleSway {
-      0%, 100% { transform: rotate(-1.1deg); }
-      50% { transform: rotate(1.1deg); }
-    }
-
-    .dewdrop {
-      opacity: 0;
-      transition: opacity 0.8s ease 3.1s;
-    }
-    .rose-layer.blooming .dewdrop { opacity: 0.92; }
-
-    /* ============ STEP 2-5: PEARL-WHITE & PINK 3D GIFT BOX ============ */
+    /* ============ STEP 2-5: DESATURATED WHITE & DUSTY-ROSE 3D BOX ============ */
     .box-scene {
       position: fixed;
       inset: 0;
@@ -399,14 +325,8 @@
       opacity: 0;
       transition: opacity 0.7s ease;
     }
-    .box-scene.active {
-      opacity: 1;
-      pointer-events: auto;
-    }
-    .box-scene.receded {
-      opacity: 0;
-      pointer-events: none;
-    }
+    .box-scene.active { opacity: 1; pointer-events: auto; }
+    .box-scene.receded { opacity: 0; pointer-events: none; }
 
     .box-carrier {
       position: relative;
@@ -424,10 +344,8 @@
       transition: transform 1.45s cubic-bezier(0.32, 0, 0.67, 0.4), opacity 1.15s ease;
       pointer-events: none;
     }
-
     .box-float {
-      width: 100%;
-      height: 100%;
+      width: 100%; height: 100%;
       transform-style: preserve-3d;
       animation: boxBob 4s ease-in-out infinite;
     }
@@ -436,7 +354,6 @@
       0%, 100% { transform: translateY(-7px); }
       50% { transform: translateY(8px); }
     }
-
     .box-cube {
       position: relative;
       width: var(--box-size);
@@ -445,23 +362,19 @@
       will-change: transform;
     }
 
-    /* IMPORTANT: backface-visibility: hidden + NO overflow:hidden on .box-face
-       so 3D hit-testing for the lock plate on .face-back NEVER gets blocked! */
     .box-face {
       position: absolute;
       inset: 0;
       border-radius: 10px;
-      background:
-        radial-gradient(circle at 28% 22%, #ffffff 0%, #fff4f8 58%, #f8dce7 100%);
-      border: 1.5px solid rgba(217, 134, 162, 0.62);
+      background: radial-gradient(circle at 28% 22%, #ffffff 0%, #f7f1f2 60%, #e9dce0 100%);
+      border: 1.5px solid rgba(176, 132, 146, 0.56);
       box-shadow:
-        inset 0 0 0 8px rgba(255, 255, 255, 0.65),
-        inset 0 0 0 9.5px rgba(226, 152, 178, 0.34),
-        0 18px 46px rgba(176, 72, 112, 0.14);
+        inset 0 0 0 8px rgba(255, 255, 255, 0.72),
+        inset 0 0 0 9.5px rgba(190, 150, 162, 0.28),
+        0 18px 46px rgba(92, 52, 64, 0.14);
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
     }
-
     .face-inner-clip {
       position: absolute;
       inset: 0;
@@ -469,15 +382,13 @@
       overflow: hidden;
       pointer-events: none;
     }
-
     .face-whisper-bg {
       position: absolute;
       inset: 14px;
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: 11px;
-      line-height: 1.55;
-      color: rgba(208, 92, 134, 0.22);
+      font-family: var(--font-serif);
+      font-size: 10.5px;
+      line-height: 1.7;
+      color: rgba(140, 92, 106, 0.22);
       display: flex;
       flex-wrap: wrap;
       align-content: center;
@@ -485,943 +396,530 @@
       gap: 4px 10px;
       text-align: center;
       pointer-events: none;
+      letter-spacing: 0.04em;
     }
-
     .face-front  { transform: translateZ(var(--box-half)); }
     .face-back   { transform: rotateY(180deg) translateZ(var(--box-half)); transform-style: preserve-3d; }
     .face-right  { transform: rotateY(90deg) translateZ(var(--box-half)); }
     .face-left   { transform: rotateY(-90deg) translateZ(var(--box-half)); }
     .face-bottom { transform: rotateX(-90deg) translateZ(var(--box-half)); }
 
-    /* Satin blush-pink ribbons */
+    /* Muted dusty-rose satin ribbons */
     .ribbon-v {
       position: absolute;
-      top: 0; bottom: 0; left: 50%;
-      width: 22px;
-      transform: translateX(-50%);
-      background: linear-gradient(90deg, #df6f97 0%, #f59ebe 36%, #ffd3e3 52%, #ec89ad 72%, #d45b86 100%);
-      box-shadow: 0 0 12px rgba(212, 91, 134, 0.2);
+      top: 0; bottom: 0; left: 50%; width: 20px; transform: translateX(-50%);
+      background: linear-gradient(90deg, #aa7b89 0%, #c89fae 36%, #e7d1d8 52%, #bd919f 74%, #9c6f7d 100%);
       pointer-events: none;
     }
     .ribbon-h {
       position: absolute;
-      left: 0; right: 0; top: 50%;
-      height: 22px;
-      transform: translateY(-50%);
-      background: linear-gradient(180deg, #df6f97 0%, #f59ebe 36%, #ffd3e3 52%, #ec89ad 72%, #d45b86 100%);
-      box-shadow: 0 0 12px rgba(212, 91, 134, 0.2);
+      left: 0; right: 0; top: 50%; height: 20px; transform: translateY(-50%);
+      background: linear-gradient(180deg, #aa7b89 0%, #c89fae 36%, #e7d1d8 52%, #bd919f 74%, #9c6f7d 100%);
       pointer-events: none;
     }
-
     .face-emblem {
       position: absolute;
       left: 50%; top: 50%;
       transform: translate(-50%, -50%) translateZ(2px);
-      width: 60px; height: 60px;
+      width: 58px; height: 58px;
       border-radius: 50%;
-      border: 1.5px solid rgba(212, 77, 122, 0.45);
-      background: radial-gradient(circle at 36% 30%, #ffffff, #ffe3ed);
-      box-shadow: 0 6px 18px rgba(186, 72, 114, 0.22);
-      display: grid;
-      place-items: center;
-      font-size: 24px;
-      color: var(--rose-mid);
+      border: 1.5px solid rgba(156, 98, 114, 0.42);
+      background: radial-gradient(circle at 36% 30%, #ffffff, #f2e4e8);
+      box-shadow: 0 6px 16px rgba(96, 56, 68, 0.16);
+      display: grid; place-items: center;
+      font-size: 20px; color: var(--rose-mid);
       pointer-events: none;
     }
 
-    /* Warm pink light glowing from inside when lid opens */
     .box-inner-glow {
-      position: absolute;
-      inset: 6px;
+      position: absolute; inset: 6px;
       transform: translateY(-2px) rotateX(90deg) translateZ(calc(var(--box-half) - 8px));
-      background: radial-gradient(circle, #ffffff 0%, #ffc4da 48%, #e47aa1 100%);
-      border-radius: 6px;
-      opacity: 0;
-      transition: opacity 0.85s ease;
-      pointer-events: none;
-      box-shadow: 0 0 42px rgba(242, 120, 166, 0.55);
+      background: radial-gradient(circle, #ffffff 0%, #ead6dc 52%, #c59aa7 100%);
+      border-radius: 6px; opacity: 0; transition: opacity 0.85s ease; pointer-events: none;
+      box-shadow: 0 0 38px rgba(182, 132, 146, 0.45);
     }
     .box-cube.lid-open .box-inner-glow { opacity: 1; }
 
-    /* Hinged top lid */
     .lid-pivot {
-      position: absolute;
-      left: 0; top: 0;
-      width: var(--box-size);
-      height: var(--box-size);
+      position: absolute; left: 0; top: 0;
+      width: var(--box-size); height: var(--box-size);
       transform-style: preserve-3d;
       transform-origin: 50% 0%;
       transform: translateZ(calc(-1 * var(--box-half))) rotateX(0deg);
       transition: transform 1.35s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
     }
-    .box-cube.lid-open .lid-pivot {
-      transform: translateZ(calc(-1 * var(--box-half))) rotateX(118deg);
-    }
+    .box-cube.lid-open .lid-pivot { transform: translateZ(calc(-1 * var(--box-half))) rotateX(118deg); }
 
     .face-top {
-      position: absolute;
-      inset: 0;
-      transform-origin: 50% 0%;
-      transform: rotateX(90deg);
+      position: absolute; inset: 0;
+      transform-origin: 50% 0%; transform: rotateX(90deg);
       border-radius: 10px;
-      background: radial-gradient(circle at 50% 50%, #ffffff 0%, #ffeef4 74%, #f7d6e3 100%);
-      border: 1.5px solid rgba(217, 134, 162, 0.68);
-      box-shadow: inset 0 0 0 8px rgba(255, 255, 255, 0.6), inset 0 0 0 9.5px rgba(226, 152, 178, 0.36);
-      overflow: hidden;
-      pointer-events: none;
+      background: radial-gradient(circle at 50% 50%, #ffffff 0%, #f5ecef 74%, #e8d8dd 100%);
+      border: 1.5px solid rgba(176, 132, 146, 0.62);
+      box-shadow: inset 0 0 0 8px rgba(255, 255, 255, 0.65), inset 0 0 0 9.5px rgba(190, 150, 162, 0.3);
+      overflow: hidden; pointer-events: none;
     }
-
     .lid-underside {
-      position: absolute;
-      inset: 2px;
-      transform-origin: 50% 0%;
-      transform: rotateX(90deg) translateZ(-1.5px);
-      border-radius: 8px;
-      background: linear-gradient(145deg, #ffe2ed, #f4c1d4);
-      border: 1px solid rgba(212, 77, 122, 0.2);
-      pointer-events: none;
+      position: absolute; inset: 2px;
+      transform-origin: 50% 0%; transform: rotateX(90deg) translateZ(-1.5px);
+      border-radius: 8px; background: linear-gradient(145deg, #efe2e6, #d9bfc7);
+      border: 1px solid rgba(156, 98, 114, 0.22); pointer-events: none;
     }
 
-    /* ============ PIN LOCK PLATE (FIXED 3D Z-OFFSET & CLICKABILITY!) ============ */
+    /* ============ PIN LOCK PLATE (ROCK-SOLID CLICKABLE!) ============ */
     .lock-plate {
       position: absolute;
       left: 50%; top: 50%;
       transform: translate(-50%, -50%) translateZ(14px);
-      width: 104px;
-      height: 122px;
+      width: 104px; height: 122px;
       border-radius: 20px;
-      background: linear-gradient(160deg, #ffffff 0%, #fff0f5 52%, #f9d4e2 100%);
-      border: 2px solid #df82a4;
-      box-shadow:
-        0 10px 26px rgba(176, 68, 108, 0.28),
-        inset 0 2px 0 rgba(255, 255, 255, 0.95);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      cursor: pointer;
-      pointer-events: auto;
-      z-index: 12;
+      background: linear-gradient(160deg, #ffffff 0%, #f6eff1 52%, #e8d5db 100%);
+      border: 1.8px solid #b88a98;
+      box-shadow: 0 10px 26px rgba(96, 56, 68, 0.24), inset 0 2px 0 rgba(255, 255, 255, 0.95);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      cursor: pointer; pointer-events: auto; z-index: 12;
       transition: transform 0.24s ease, box-shadow 0.32s ease, border-color 0.32s ease;
     }
-
     .lock-shackle {
-      position: absolute;
-      top: -23px;
-      width: 46px;
-      height: 30px;
-      border: 6px solid #e7a0b6;
-      border-bottom: none;
-      border-radius: 26px 26px 0 0;
-      box-shadow: 0 3px 10px rgba(176, 68, 108, 0.24);
+      position: absolute; top: -23px; width: 46px; height: 30px;
+      border: 6px solid #c9a1ae; border-bottom: none; border-radius: 26px 26px 0 0;
+      box-shadow: 0 3px 8px rgba(96, 56, 68, 0.2);
       transition: transform 0.65s cubic-bezier(0.22, 1.35, 0.36, 1);
-      transform-origin: 8px 100%;
-      pointer-events: none;
+      transform-origin: 8px 100%; pointer-events: none;
     }
-    .lock-plate.unlocked .lock-shackle {
-      transform: translateY(-10px) rotate(-25deg);
-    }
-
+    .lock-plate.unlocked .lock-shackle { transform: translateY(-10px) rotate(-25deg); }
     .lock-ring-halo {
-      position: absolute;
-      inset: -14px;
-      border-radius: 28px;
-      border: 2.5px solid #e45c8d;
-      opacity: 0;
-      pointer-events: none;
+      position: absolute; inset: -14px; border-radius: 28px;
+      border: 2px solid #9c6272; opacity: 0; pointer-events: none;
     }
-    .lock-plate.found .lock-ring-halo {
-      animation: lockHalo 1.45s ease-out infinite;
-    }
+    .lock-plate.found .lock-ring-halo { animation: lockHalo 1.5s ease-out infinite; }
     @keyframes lockHalo {
-      0% { opacity: 0.9; transform: scale(0.92); }
-      100% { opacity: 0; transform: scale(1.36); }
+      0% { opacity: 0.86; transform: scale(0.92); }
+      100% { opacity: 0; transform: scale(1.34); }
     }
-
     .lock-plate.found {
-      border-color: #d44d7a;
-      box-shadow:
-        0 0 0 5px rgba(255, 198, 220, 0.68),
-        0 14px 36px rgba(204, 68, 118, 0.36);
+      border-color: var(--rose-ink);
+      box-shadow: 0 0 0 5px rgba(219, 194, 201, 0.65), 0 14px 34px rgba(110, 59, 74, 0.28);
     }
-    .lock-plate.found:hover {
-      transform: translate(-50%, -50%) translateZ(18px) scale(1.06);
-    }
-
+    .lock-plate.found:hover { transform: translate(-50%, -50%) translateZ(18px) scale(1.06); }
     .lock-dial-face {
-      width: 46px; height: 46px;
-      border-radius: 50%;
-      background: linear-gradient(145deg, #f37ca7, #cc3b6e);
-      display: grid;
-      place-items: center;
-      box-shadow: 0 5px 14px rgba(186, 52, 100, 0.32), inset 0 2px 3px rgba(255, 255, 255, 0.45);
-      pointer-events: none;
+      width: 46px; height: 46px; border-radius: 50%;
+      background: linear-gradient(145deg, #b87e8f, #864d5e);
+      display: grid; place-items: center;
+      box-shadow: 0 5px 12px rgba(96, 56, 68, 0.26); pointer-events: none;
     }
-    .lock-heart-key {
-      font-size: 20px;
-      color: #ffffff;
-      line-height: 1;
-      pointer-events: none;
-    }
-    .lock-digits-preview {
-      display: flex;
-      gap: 4px;
-      pointer-events: none;
-    }
+    .lock-heart-key { font-size: 18px; color: #ffffff; line-height: 1; pointer-events: none; }
+    .lock-digits-preview { display: flex; gap: 4px; pointer-events: none; }
     .lock-digits-preview span {
-      width: 14px; height: 17px;
-      border-radius: 4px;
-      background: #ffffff;
-      border: 1px solid rgba(212, 77, 122, 0.38);
-      font-family: var(--font-ui);
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--rose-deep);
-      display: grid;
-      place-items: center;
+      width: 14px; height: 17px; border-radius: 4px;
+      background: #ffffff; border: 1px solid rgba(156, 98, 114, 0.36);
+      font-size: 10px; font-weight: 500; color: var(--rose-ink);
+      display: grid; place-items: center;
     }
     .lock-tap-label {
-      font-size: 8.5px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--rose-mid);
-      opacity: 0;
-      transition: opacity 0.3s ease;
-      pointer-events: none;
+      font-size: 9.5px; letter-spacing: 0.12em; color: var(--rose-ink);
+      opacity: 0; transition: opacity 0.3s ease; pointer-events: none;
     }
     .lock-plate.found .lock-tap-label { opacity: 1; }
 
-    /* ============ STEP 5: WHITE & PINK PIN ENTRY MODAL ============ */
+    /* ============ STEP 5: PIN MODAL ============ */
     .pin-backdrop {
-      position: fixed;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      background: rgba(255, 232, 241, 0.62);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      z-index: 80;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.32s ease;
+      position: fixed; inset: 0; display: grid; place-items: center;
+      background: rgba(235, 222, 226, 0.62);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      z-index: 80; opacity: 0; pointer-events: none; transition: opacity 0.32s ease;
     }
-    .pin-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
+    .pin-backdrop.open { opacity: 1; pointer-events: auto; }
     .pin-card {
-      width: min(88vw, 322px);
-      padding: 30px 24px 24px;
-      border-radius: 26px;
-      background: linear-gradient(170deg, #ffffff 0%, #fff4f8 100%);
-      border: 1.5px solid rgba(226, 134, 166, 0.45);
-      box-shadow: 0 28px 72px rgba(176, 68, 108, 0.24), inset 0 2px 0 #ffffff;
+      width: min(88vw, 318px); padding: 30px 24px 24px; border-radius: 24px;
+      background: linear-gradient(170deg, #ffffff 0%, #f7f0f2 100%);
+      border: 1.5px solid rgba(176, 132, 146, 0.42);
+      box-shadow: 0 26px 68px rgba(96, 56, 68, 0.2), inset 0 2px 0 #ffffff;
       transform: translateY(18px) scale(0.95);
       transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-      text-align: center;
-      position: relative;
+      text-align: center; position: relative;
     }
     .pin-backdrop.open .pin-card { transform: translateY(0) scale(1); }
-    .pin-card.shake {
-      animation: pinShake 0.44s cubic-bezier(0.36, 0.07, 0.19, 0.97);
-      border-color: #d93860;
-    }
+    .pin-card.shake { animation: pinShake 0.44s cubic-bezier(0.36, 0.07, 0.19, 0.97); border-color: #b4435c; }
     @keyframes pinShake {
       10%, 90% { transform: translateX(-6px); }
       20%, 80% { transform: translateX(8px); }
       30%, 50%, 70% { transform: translateX(-9px); }
       40%, 60% { transform: translateX(9px); }
     }
-
     .pin-close {
-      position: absolute;
-      top: 14px; right: 14px;
-      width: 30px; height: 30px;
-      border-radius: 50%;
-      border: none;
-      background: #ffe8f0;
-      color: var(--rose-deep);
-      font-size: 18px;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
+      position: absolute; top: 14px; right: 14px; width: 30px; height: 30px;
+      border-radius: 50%; border: none; background: #efe4e7; color: var(--rose-ink);
+      font-size: 18px; cursor: pointer; display: grid; place-items: center;
     }
-    .pin-close:hover { background: #ffd4e4; }
-
-    .pin-title {
-      font-family: var(--font-script);
-      font-size: 36px;
-      color: var(--rose-deep);
-      margin: 0 0 2px;
-      line-height: 1.05;
-    }
-    .pin-subtitle {
-      font-size: 13px;
-      color: var(--ink-soft);
-      margin: 0 0 20px;
-    }
-
-    .pin-dots {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      margin-bottom: 22px;
-    }
+    .pin-title { font-family: var(--font-serif); font-size: 23px; font-weight: 500; letter-spacing: 0.1em; color: var(--rose-ink); margin: 0 0 6px; }
+    .pin-subtitle { font-size: 13px; color: var(--ink-soft); margin: 0 0 20px; letter-spacing: 0.04em; }
+    .pin-dots { display: flex; justify-content: center; gap: 14px; margin-bottom: 22px; }
     .pin-dot {
-      width: 16px; height: 16px;
-      border-radius: 50%;
-      border: 1.8px solid rgba(212, 77, 122, 0.45);
-      background: #ffffff;
-      transition: transform 0.2s cubic-bezier(0.22, 1.4, 0.36, 1), background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      width: 15px; height: 15px; border-radius: 50%;
+      border: 1.6px solid rgba(156, 98, 114, 0.48); background: #ffffff;
+      transition: transform 0.2s cubic-bezier(0.22, 1.4, 0.36, 1), background 0.2s ease;
     }
-    .pin-dot.filled {
-      background: var(--rose-mid);
-      border-color: var(--rose-deep);
-      transform: scale(1.22);
-      box-shadow: 0 0 14px rgba(212, 77, 122, 0.42);
-    }
-    .pin-dot.err {
-      background: #e03152;
-      border-color: #a81532;
-      box-shadow: 0 0 12px rgba(224, 49, 82, 0.45);
-    }
-
-    .pin-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
+    .pin-dot.filled { background: var(--rose-mid); border-color: var(--rose-ink); transform: scale(1.2); }
+    .pin-dot.err { background: #b4435c; border-color: #82263b; }
+    .pin-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .pin-key {
-      height: 54px;
-      border-radius: 16px;
-      border: 1px solid rgba(226, 134, 166, 0.32);
-      background: #ffffff;
-      color: var(--rose-deep);
-      font-family: var(--font-ui);
-      font-size: 21px;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(176, 68, 108, 0.08);
-      transition: background 0.14s ease, transform 0.1s ease, border-color 0.14s ease;
+      height: 52px; border-radius: 14px;
+      border: 1px solid rgba(176, 132, 146, 0.28); background: #ffffff; color: var(--rose-ink);
+      font-family: var(--font-sans); font-size: 20px; font-weight: 500; cursor: pointer;
+      box-shadow: 0 3px 10px rgba(96, 56, 68, 0.07);
+      transition: background 0.14s ease, transform 0.1s ease;
     }
-    .pin-key:hover {
-      background: #fff0f5;
-      border-color: rgba(212, 77, 122, 0.58);
-    }
-    .pin-key:active {
-      transform: scale(0.92);
-      background: #ffdbe8;
-    }
-    .pin-key.muted {
-      font-size: 12.5px;
-      letter-spacing: 0.06em;
-      color: var(--ink-soft);
-      background: #fff6f9;
-    }
-
-    .pin-hint-bar {
-      margin-top: 16px;
-      min-height: 20px;
-      font-size: 12.5px;
-      color: var(--rose-mid);
-      font-weight: 500;
-    }
+    .pin-key:hover { background: #f5ecef; }
+    .pin-key:active { transform: scale(0.92); background: #e8d8dd; }
+    .pin-key.muted { font-size: 13px; color: var(--ink-soft); background: #f8f3f4; }
+    .pin-hint-bar { margin-top: 15px; min-height: 20px; font-size: 12.5px; color: var(--rose-mid); }
     .pin-hint-toggle {
-      background: none;
-      border: none;
-      color: var(--ink-soft);
-      font-family: var(--font-ui);
-      font-size: 12.5px;
-      cursor: pointer;
-      text-decoration: underline;
-      text-underline-offset: 3px;
+      background: none; border: none; color: var(--ink-soft); font-family: var(--font-sans);
+      font-size: 12.5px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
     }
-    .pin-hint-toggle:hover { color: var(--rose-deep); }
 
-    /* ============ STEP 6-9: PEARL-WHITE & BLUSH 3D ENVELOPE ============ */
+    /* ============ STEP 6-9: FIXED 3D ENVELOPE (NO FLAP/POCKET CLIPPING!) ============ */
     .env-scene {
-      position: fixed;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      perspective: 1200px;
-      z-index: 28;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.6s ease;
+      position: fixed; inset: 0; display: grid; place-items: center;
+      perspective: 1200px; z-index: 28; pointer-events: none; opacity: 0; transition: opacity 0.6s ease;
     }
-    .env-scene.active {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
+    .env-scene.active { opacity: 1; pointer-events: auto; }
     .env-carrier {
-      position: relative;
-      width: var(--env-w);
-      height: var(--env-h);
-      transform-style: preserve-3d;
-      cursor: pointer;
-      touch-action: none;
-      will-change: transform, opacity;
+      position: relative; width: var(--env-w); height: var(--env-h);
+      transform-style: preserve-3d; cursor: pointer; touch-action: none; will-change: transform, opacity;
     }
     .env-float {
-      width: 100%; height: 100%;
-      transform-style: preserve-3d;
+      width: 100%; height: 100%; transform-style: preserve-3d;
       animation: envBob 3.8s ease-in-out infinite;
     }
     .env-float.paused { animation-play-state: paused; }
     @keyframes envBob {
-      0%, 100% { transform: translateY(-6px) rotateZ(-0.7deg); }
-      50% { transform: translateY(7px) rotateZ(0.7deg); }
+      0%, 100% { transform: translateY(-6px) rotateZ(-0.6deg); }
+      50% { transform: translateY(7px) rotateZ(0.6deg); }
     }
     .env-flipper {
-      position: relative;
-      width: 100%; height: 100%;
+      position: relative; width: 100%; height: 100%;
       transform-style: preserve-3d;
-      transition: transform 1.1s cubic-bezier(0.24, 0.9, 0.25, 1);
+      transition: transform 1.05s cubic-bezier(0.24, 0.9, 0.25, 1);
     }
     .env-flipper.flipped { transform: rotateY(180deg); }
 
     .env-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      border-radius: 8px;
-      box-shadow: 0 24px 60px rgba(164, 58, 98, 0.22), 0 6px 18px rgba(164, 58, 98, 0.12);
+      position: absolute; inset: 0;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      border-radius: 7px;
+      box-shadow: 0 22px 54px rgba(96, 56, 68, 0.18), 0 5px 16px rgba(96, 56, 68, 0.1);
     }
     .env-front {
-      background: linear-gradient(155deg, #ffffff 0%, #fff4f8 68%, #fce1ec 100%);
-      border: 1.5px solid rgba(226, 146, 174, 0.55);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      transform: translateZ(2px);
+      background: linear-gradient(155deg, #ffffff 0%, #f6eff1 70%, #e9dbe0 100%);
+      border: 1.4px solid rgba(176, 132, 146, 0.48);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transform: translateZ(2px); padding: 18px; text-align: center;
     }
     .env-front::before {
-      content: "";
-      position: absolute;
-      inset: 11px;
-      border: 1px solid rgba(212, 77, 122, 0.24);
-      border-radius: 4px;
-      pointer-events: none;
+      content: ""; position: absolute; inset: 11px;
+      border: 1px solid rgba(156, 98, 114, 0.22); border-radius: 3px; pointer-events: none;
     }
     .env-front-label {
-      font-family: var(--font-script);
-      font-size: clamp(38px, 8.4vw, 50px);
-      color: var(--rose-deep);
-      margin-bottom: 2px;
+      font-family: var(--font-serif); font-size: clamp(20px, 4.8vw, 26px);
+      font-weight: 400; letter-spacing: 0.1em; color: var(--rose-ink); margin-bottom: 10px;
     }
     .env-front-sub {
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--rose-mid);
+      font-size: 11.5px; letter-spacing: 0.22em; color: var(--rose-mid);
     }
 
+    /* CRITICAL FIX: Strict physical Z-depth ordering on .env-back so:
+       open flap (-3px)  <  inner wall (0px)  <  letter (2px)  <  front V-pocket (5px)  <  wax seal (8px) */
     .env-back {
       transform: rotateY(180deg) translateZ(2px);
       transform-style: preserve-3d;
-      background: #fae2eb;
-      border-radius: 8px;
+      background: #eadce0;
+      border-radius: 7px;
       overflow: visible;
     }
     .env-inner-wall {
-      position: absolute;
-      inset: 0;
-      border-radius: 8px;
-      background: linear-gradient(180deg, #f3cad9 0%, #ffeef4 58%, #f7d5e2 100%);
+      position: absolute; inset: 0; border-radius: 7px;
+      background: linear-gradient(180deg, #e0cdd3 0%, #f5ecef 60%, #e7d6dc 100%);
+      transform: translateZ(0px);
       z-index: 1;
     }
+
+    /* Letter slot clipped strictly ABOVE bottom edge & physically BEHIND the V-pocket */
     .env-letter-mask {
       position: absolute;
-      left: 6%;
-      right: 6%;
-      bottom: 4%;
-      height: 225%;
+      left: 7%; right: 7%;
+      bottom: 6%;
+      height: 190%;
       overflow: hidden;
+      transform: translateZ(2px);
       z-index: 3;
       pointer-events: none;
     }
     .mini-letter {
       position: absolute;
       left: 0; right: 0;
-      bottom: 2%;
-      height: 41%;
-      border-radius: 6px;
-      background: linear-gradient(180deg, #ffffff 0%, #fff7fa 100%);
-      border: 1px solid rgba(224, 152, 178, 0.45);
-      box-shadow: 0 -6px 20px rgba(164, 58, 98, 0.14);
-      padding: 18px 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      transform: translateY(0px);
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
-      pointer-events: none;
-      touch-action: none;
+      bottom: 0;
+      height: 46%;
+      border-radius: 5px;
+      background: linear-gradient(180deg, #ffffff 0%, #faf6f7 100%);
+      border: 1px solid rgba(176, 132, 146, 0.42);
+      box-shadow: 0 -4px 16px rgba(96, 56, 68, 0.14);
+      padding: 16px 18px 14px;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      transform: translateY(0%);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      pointer-events: none; touch-action: none;
     }
     .mini-letter.draggable { pointer-events: auto; cursor: grab; }
-    .mini-letter.dragging { transition: none; cursor: grabbing; box-shadow: 0 14px 36px rgba(176, 62, 102, 0.28); }
+    .mini-letter.dragging { transition: none; cursor: grabbing; box-shadow: 0 14px 32px rgba(96, 56, 68, 0.24); }
+    .mini-letter-date { font-size: 9.5px; letter-spacing: 0.18em; color: var(--rose-mid); margin-bottom: 6px; }
     .mini-letter-heading {
-      font-family: var(--font-script);
-      font-size: clamp(24px, 5.2vw, 31px);
-      color: var(--rose-deep);
-      margin-bottom: 6px;
+      font-family: var(--font-serif); font-size: clamp(13px, 3.2vw, 15.5px);
+      line-height: 1.45; color: var(--rose-ink); margin-bottom: 8px;
     }
-    .mini-letter-lines {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      margin-top: 4px;
-    }
-    .mini-letter-lines i {
-      display: block;
-      height: 2.5px;
-      background: rgba(208, 108, 144, 0.24);
-      border-radius: 2px;
-    }
+    .mini-letter-lines { width: 88%; display: flex; flex-direction: column; gap: 6px; }
+    .mini-letter-lines i { display: block; height: 2px; background: rgba(156, 98, 114, 0.22); border-radius: 2px; }
     .mini-letter-grip {
-      margin-top: auto;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--rose-mid);
+      margin-top: auto; font-size: 10.5px; letter-spacing: 0.16em;
+      color: var(--rose-mid); padding-top: 8px;
     }
 
+    /* Folded pocket triangles sit physically IN FRONT of the lower letter */
     .env-pocket {
-      position: absolute;
-      inset: 0;
-      z-index: 4;
-      pointer-events: none;
-      border-radius: 8px;
-      overflow: hidden;
+      position: absolute; inset: 0; border-radius: 7px; overflow: hidden;
+      transform: translateZ(5px);
+      z-index: 5; pointer-events: none;
     }
     .pocket-left {
       position: absolute; inset: 0;
-      background: linear-gradient(115deg, #ffffff 0%, #fff1f6 64%, #f8dbe6 100%);
-      clip-path: polygon(0 0, 52% 52%, 0 100%);
+      background: linear-gradient(115deg, #ffffff 0%, #f5ecef 64%, #e8d8dd 100%);
+      clip-path: polygon(0 0, 51% 52%, 0 100%);
     }
     .pocket-right {
       position: absolute; inset: 0;
-      background: linear-gradient(245deg, #ffffff 0%, #ffeff5 64%, #f7d8e4 100%);
-      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+      background: linear-gradient(245deg, #ffffff 0%, #f4eaed 64%, #e6d6db 100%);
+      clip-path: polygon(100% 0, 49% 52%, 100% 100%);
     }
     .pocket-bottom {
       position: absolute; inset: 0;
-      background: linear-gradient(180deg, #fae2eb 0%, #ffffff 36%, #fff1f6 100%);
-      clip-path: polygon(0 100%, 50% 44%, 100% 100%);
-      filter: drop-shadow(0 -3px 6px rgba(176, 68, 108, 0.12));
+      background: linear-gradient(180deg, #eadce0 0%, #fcfafa 34%, #f4ecef 100%);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      filter: drop-shadow(0 -2px 5px rgba(96, 56, 68, 0.12));
     }
 
+    /* Flap swings UP and physically BEHIND the letter so nothing covers the heading! */
     .env-flap-wrap {
-      position: absolute;
-      left: 0; top: 0;
-      width: 100%; height: 58%;
+      position: absolute; left: 0; top: 0; width: 100%; height: 56%;
       transform-origin: 50% 0%;
-      transform-style: preserve-3d;
-      transform: rotateX(0deg);
-      transition: transform 0.92s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 6;
+      transform: translateZ(6px) rotateX(0deg);
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      z-index: 6; pointer-events: none;
     }
     .env-flap-wrap.open {
-      transform: rotateX(176deg);
-      z-index: 2;
+      transform: translateZ(-4px) rotateX(174deg);
+      z-index: 0;
+      opacity: 0.92;
     }
     .env-flap {
       position: absolute; inset: 0;
-      background: linear-gradient(180deg, #ffffff 0%, #ffebf2 74%, #f4cedd 100%);
+      background: linear-gradient(180deg, #fdfcfc 0%, #f1e4e8 74%, #e2ccd3 100%);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
-      filter: drop-shadow(0 5px 8px rgba(176, 68, 108, 0.16));
+      filter: drop-shadow(0 4px 6px rgba(96, 56, 68, 0.16));
     }
 
-    /* Heart-stamped glossy pink wax seal */
+    /* Muted antique-rose wax seal */
     .wax-seal {
-      position: absolute;
-      left: 50%; top: 56%;
-      transform: translate(-50%, -50%);
-      width: 60px; height: 60px;
+      position: absolute; left: 50%; top: 55%;
+      transform: translate(-50%, -50%) translateZ(8px);
+      width: 58px; height: 58px;
       border-radius: 52% 48% 54% 46% / 48% 53% 47% 52%;
-      background: radial-gradient(circle at 34% 28%, #ff79ac 0%, #d43870 54%, #8f1643 100%);
-      box-shadow: 0 6px 20px rgba(164, 38, 86, 0.42), inset 0 2px 4px rgba(255, 214, 230, 0.55);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      z-index: 8;
-      border: none;
+      background: radial-gradient(circle at 34% 28%, #be7d8e 0%, #8f475b 56%, #5f2737 100%);
+      box-shadow: 0 6px 18px rgba(96, 40, 56, 0.34), inset 0 2px 3px rgba(255, 232, 238, 0.42);
+      display: grid; place-items: center; cursor: pointer;
+      z-index: 8; border: none;
       transition: transform 0.25s ease, opacity 0.35s ease;
     }
     .wax-seal::before {
-      content: "";
-      width: 42px; height: 42px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(255, 232, 242, 0.48);
+      content: ""; width: 40px; height: 40px; border-radius: 50%;
+      border: 1.4px solid rgba(255, 236, 240, 0.44);
     }
-    .wax-seal-heart {
-      position: absolute;
-      font-size: 21px;
-      color: #fff2f7;
-      text-shadow: 0 1px 2px rgba(96, 12, 42, 0.45);
-      pointer-events: none;
-    }
-    .wax-seal.ready {
-      animation: sealPulse 1.6s ease-in-out infinite;
-    }
+    .wax-seal-heart { position: absolute; font-size: 19px; color: #f8edf0; pointer-events: none; }
+    .wax-seal.ready { animation: sealPulse 1.65s ease-in-out infinite; }
     @keyframes sealPulse {
-      0%, 100% { box-shadow: 0 6px 20px rgba(164, 38, 86, 0.42), 0 0 0 0 rgba(235, 92, 144, 0.55); }
-      50% { box-shadow: 0 6px 24px rgba(164, 38, 86, 0.48), 0 0 0 14px rgba(235, 92, 144, 0); }
+      0%, 100% { box-shadow: 0 6px 18px rgba(96, 40, 56, 0.34), 0 0 0 0 rgba(156, 98, 114, 0.5); }
+      50% { box-shadow: 0 6px 22px rgba(96, 40, 56, 0.4), 0 0 0 13px rgba(156, 98, 114, 0); }
     }
-    .wax-seal.broken {
-      opacity: 0;
-      transform: translate(-50%, -50%) scale(1.42);
-      pointer-events: none;
-    }
+    .wax-seal.broken { opacity: 0; transform: translate(-50%, -50%) translateZ(8px) scale(1.42); pointer-events: none; }
 
     .pull-guide {
-      position: absolute;
-      left: 50%; top: -66px;
-      transform: translateX(-50%);
-      color: var(--rose-mid);
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.45s ease;
-      z-index: 9;
+      position: absolute; left: 50%; top: -66px; transform: translateX(-50%) translateZ(10px);
+      color: var(--rose-ink); pointer-events: none; opacity: 0; transition: opacity 0.45s ease; z-index: 9;
     }
     .pull-guide.visible { opacity: 1; }
-    .pull-guide svg {
-      width: 26px; height: 26px;
-      stroke: currentColor; fill: none; stroke-width: 2.2;
-      animation: arrowLift 1.2s ease-in-out infinite;
-    }
+    .pull-guide svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2; animation: arrowLift 1.2s ease-in-out infinite; }
 
-    /* ============ STEP 10: FULL-SCREEN SCROLLABLE CONFESSION LETTER ============ */
+    /* ============ STEP 10: FULL-SCREEN SCROLLABLE LETTER (ONLY PDF TEXT!) ============ */
     .read-progress {
-      position: fixed;
-      top: 0; left: 0;
-      height: 3px;
-      width: 0%;
-      background: linear-gradient(90deg, #d44d7a, #f79abe);
-      z-index: 92;
-      transition: width 0.08s linear;
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, #8f475b, #c9a1ae);
+      z-index: 92; transition: width 0.08s linear;
     }
-
     .letter-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 42;
-      background: linear-gradient(180deg, #fffdfd 0%, #fff2f7 100%);
+      position: fixed; inset: 0; z-index: 42;
+      background: linear-gradient(180deg, #fdfcfc 0%, #f4ecee 100%);
       color: var(--ink);
-      opacity: 0;
-      pointer-events: none;
-      transform: scale(0.94);
+      opacity: 0; pointer-events: none; transform: scale(0.95);
       transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-      overflow-y: auto;
-      overflow-x: hidden;
-      -webkit-overflow-scrolling: touch;
-      touch-action: pan-y;
-      user-select: text;
-      -webkit-user-select: text;
+      overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch;
+      touch-action: pan-y; user-select: text; -webkit-user-select: text;
     }
-    .letter-overlay.visible {
-      opacity: 1;
-      pointer-events: auto;
-      transform: scale(1);
-    }
+    .letter-overlay.visible { opacity: 1; pointer-events: auto; transform: scale(1); }
     .letter-overlay::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background-image: repeating-linear-gradient(0deg, transparent, transparent 35px, rgba(212, 118, 152, 0.09) 36px);
+      content: ""; position: fixed; inset: 0; pointer-events: none;
+      background-image: repeating-linear-gradient(0deg, transparent, transparent 37px, rgba(164, 128, 138, 0.09) 38px);
       z-index: 0;
     }
-
     .letter-sheet {
-      position: relative;
-      z-index: 1;
-      max-width: 720px;
-      min-height: 100vh;
-      margin: 0 auto;
-      padding: clamp(64px, 9vh, 96px) clamp(20px, 6vw, 60px) clamp(92px, 14vh, 130px);
+      position: relative; z-index: 1; max-width: 720px; min-height: 100vh; margin: 0 auto;
+      padding: clamp(66px, 9vh, 96px) clamp(20px, 6vw, 60px) clamp(96px, 14vh, 130px);
     }
     .letter-frame {
-      border: 1px solid rgba(212, 118, 152, 0.32);
-      outline: 1px solid rgba(212, 118, 152, 0.16);
+      border: 1px solid rgba(164, 128, 138, 0.34);
+      outline: 1px solid rgba(164, 128, 138, 0.16);
       outline-offset: -8px;
-      border-radius: 6px;
-      padding: clamp(32px, 6vw, 64px) clamp(22px, 5vw, 52px);
-      background: rgba(255, 255, 255, 0.92);
-      box-shadow: 0 22px 64px rgba(176, 68, 108, 0.1);
+      border-radius: 4px;
+      padding: clamp(36px, 6vw, 64px) clamp(24px, 5vw, 54px);
+      background: rgba(255, 254, 253, 0.94);
+      box-shadow: 0 20px 58px rgba(96, 56, 68, 0.09);
     }
-    .letter-date {
-      text-align: right;
-      font-family: var(--font-ui);
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
+    .letter-title {
+      font-family: var(--font-serif);
+      font-size: clamp(22px, 4.6vw, 29px);
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--rose-ink);
+      margin: 0 0 26px;
+      letter-spacing: 0.03em;
+    }
+    .letter-entry-date {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      color: var(--rose-mid);
+      margin: 0 0 6px;
+    }
+    .letter-quote {
+      font-family: var(--font-serif);
+      font-size: clamp(15.5px, 2.2vw, 17px);
       color: var(--ink-soft);
-      margin-bottom: 24px;
-    }
-    .letter-salutation {
-      font-family: var(--font-script);
-      font-size: clamp(42px, 8.8vw, 60px);
-      color: var(--rose-deep);
-      margin: 0 0 24px;
-      line-height: 1.08;
+      font-style: italic;
+      line-height: 1.85;
+      margin: 0 0 30px;
+      padding-left: 14px;
+      border-left: 2px solid rgba(176, 132, 146, 0.45);
     }
     .letter-body p {
-      font-family: var(--font-body);
-      font-size: clamp(16.2px, 2.2vw, 18px);
-      line-height: 1.95;
+      font-family: var(--font-serif);
+      font-size: clamp(16px, 2.25vw, 17.5px);
+      line-height: 2.05;
       color: var(--ink);
       margin: 0 0 22px;
-      text-indent: 1.4em;
-    }
-    .letter-body p.no-indent { text-indent: 0; }
-    .letter-body p.confession-highlight {
-      text-indent: 0;
-      text-align: center;
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: clamp(22px, 3.6vw, 27px);
-      color: var(--rose-deep);
-      padding: 18px 16px;
-      margin: 28px 0;
-      border-top: 1px solid rgba(212, 118, 152, 0.25);
-      border-bottom: 1px solid rgba(212, 118, 152, 0.25);
-      background: rgba(255, 240, 246, 0.55);
-      border-radius: 6px;
-    }
-    .letter-body .dropcap::first-letter {
-      float: left;
-      font-family: var(--font-display);
-      font-size: 3.4em;
-      line-height: 0.78;
-      padding-right: 8px;
-      padding-top: 4px;
-      color: var(--rose-mid);
-    }
-    .letter-divider {
-      text-align: center;
-      color: var(--rose-soft);
-      font-size: 16px;
-      letter-spacing: 0.5em;
-      margin: 30px 0;
-    }
-    .letter-closing {
-      margin-top: 38px;
-      text-align: right;
-    }
-    .letter-closing .label {
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: 20px;
-      color: var(--ink-soft);
-      margin-bottom: 4px;
-    }
-    .letter-closing .signoff {
-      font-family: var(--font-script);
-      font-size: clamp(38px, 7.2vw, 52px);
-      color: var(--rose-deep);
-      line-height: 1.08;
+      letter-spacing: 0.02em;
     }
     .letter-stamp {
-      width: 54px; height: 54px;
-      margin: 16px 0 0 auto;
+      width: 50px; height: 50px; margin: 34px 0 0 auto;
       border-radius: 52% 48% 54% 46% / 48% 53% 47% 52%;
-      background: radial-gradient(circle at 35% 30%, #ff79ac, #cf356c 58%, #881440);
-      display: grid;
-      place-items: center;
-      font-size: 20px;
-      color: #fff2f7;
-      box-shadow: 0 4px 14px rgba(164, 38, 86, 0.3);
+      background: radial-gradient(circle at 35% 30%, #be7d8e, #8f475b 58%, #5f2737);
+      display: grid; place-items: center;
+      font-size: 18px; color: #f8edf0;
+      box-shadow: 0 4px 12px rgba(96, 40, 56, 0.25);
     }
-
     .tear-cta-wrap {
-      margin-top: 46px;
-      padding-top: 28px;
-      border-top: 1px dashed rgba(212, 118, 152, 0.42);
+      margin-top: 44px; padding-top: 26px;
+      border-top: 1px dashed rgba(164, 128, 138, 0.36);
       text-align: center;
     }
-    .tear-cta-note {
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: 19px;
-      color: var(--ink-soft);
-      margin-bottom: 16px;
-    }
     .tear-cta-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 13px 30px;
-      border-radius: 999px;
-      border: 1.5px solid var(--rose-mid);
-      background: linear-gradient(135deg, #e05586, #c6386c);
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 30px; border-radius: 999px;
+      border: 1px solid var(--rose-ink);
+      background: var(--rose-ink);
       color: #ffffff;
-      font-family: var(--font-ui);
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
+      font-family: var(--font-sans); font-size: 14px; letter-spacing: 0.14em;
       cursor: pointer;
-      box-shadow: 0 12px 28px rgba(198, 56, 108, 0.28);
-      transition: transform 0.2s ease, box-shadow 0.25s ease;
+      box-shadow: 0 10px 24px rgba(110, 59, 74, 0.22);
+      transition: transform 0.2s ease, background 0.25s ease;
     }
-    .tear-cta-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(198, 56, 108, 0.36); }
-    .tear-cta-btn:active { transform: translateY(0) scale(0.97); }
+    .tear-cta-btn:hover { background: #84495a; transform: translateY(-2px); }
 
     .read-tear-btn {
-      position: fixed;
-      top: env(safe-area-inset-top, 12px);
-      left: 16px;
-      margin-top: 10px;
-      padding: 9px 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(212, 77, 122, 0.28);
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(10px);
-      color: var(--rose-deep);
-      font-family: var(--font-ui);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      z-index: 95;
-      opacity: 0;
-      pointer-events: none;
-      box-shadow: 0 6px 18px rgba(176, 72, 110, 0.12);
+      position: fixed; top: env(safe-area-inset-top, 12px); left: 16px; margin-top: 10px;
+      padding: 8px 18px; border-radius: 999px;
+      border: 1px solid rgba(156, 98, 114, 0.28);
+      background: rgba(255, 253, 253, 0.88); backdrop-filter: blur(10px);
+      color: var(--rose-ink); font-family: var(--font-sans); font-size: 12.5px; letter-spacing: 0.12em;
+      cursor: pointer; z-index: 95; opacity: 0; pointer-events: none;
+      box-shadow: 0 5px 16px rgba(96, 56, 68, 0.1);
       transition: opacity 0.35s ease;
     }
     .read-tear-btn.visible { opacity: 1; pointer-events: auto; }
 
     .scroll-cue {
-      position: fixed;
-      left: 50%;
-      bottom: max(22px, env(safe-area-inset-bottom, 18px));
-      transform: translateX(-50%);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 18px;
-      border-radius: 999px;
-      background: rgba(140, 29, 67, 0.88);
-      color: #ffffff;
-      font-family: var(--font-ui);
-      font-size: 13px;
-      font-weight: 500;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.4s ease;
-      z-index: 66;
-      box-shadow: 0 8px 24px rgba(140, 29, 67, 0.24);
+      position: fixed; left: 50%; bottom: max(22px, env(safe-area-inset-bottom, 18px));
+      transform: translateX(-50%); display: flex; align-items: center; gap: 8px;
+      padding: 9px 18px; border-radius: 999px;
+      background: rgba(110, 59, 74, 0.88); color: #ffffff;
+      font-family: var(--font-sans); font-size: 12.5px; letter-spacing: 0.1em;
+      pointer-events: none; opacity: 0; transition: opacity 0.4s ease; z-index: 66;
     }
     .scroll-cue.visible { opacity: 1; }
-    .scroll-cue svg {
-      width: 15px; height: 15px;
-      stroke: currentColor; fill: none; stroke-width: 2;
-      animation: bounceDown 1.2s ease-in-out infinite;
-    }
+    .scroll-cue svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; animation: bounceDown 1.2s ease-in-out infinite; }
     @keyframes bounceDown {
       0%, 100% { transform: translateY(-2px); }
       50% { transform: translateY(3px); }
     }
 
-    /* ============ STEP 11: REAL PAPER TEARING (SOFT ROSE-BLUSH SURFACE) ============ */
+    /* ============ STEP 11: REAL PAPER TEARING (SOFT DUSTY-MAUVE DESK) ============ */
     .tear-stage {
-      position: fixed;
-      inset: 0;
-      z-index: 52;
-      opacity: 0;
-      pointer-events: none;
-      background: radial-gradient(ellipse at 50% 42%, #f8e5ee 0%, #ecc4d5 62%, #d8a1b9 100%);
+      position: fixed; inset: 0; z-index: 52; opacity: 0; pointer-events: none;
+      background: radial-gradient(ellipse at 50% 42%, #e8d9dd 0%, #d6c0c6 62%, #c2a9b0 100%);
       transition: opacity 0.5s ease;
     }
-    .tear-stage.active {
-      opacity: 1;
-      pointer-events: auto;
-    }
-    #tearCanvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      touch-action: none;
-      cursor: crosshair;
-    }
+    .tear-stage.active { opacity: 1; pointer-events: auto; }
+    #tearCanvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
     .tear-hint-pill {
-      position: fixed;
-      top: max(18px, env(safe-area-inset-top, 16px));
-      left: 50%;
-      transform: translateX(-50%);
-      padding: 8px 18px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px solid rgba(212, 77, 122, 0.28);
-      color: var(--rose-deep);
-      font-family: var(--font-ui);
-      font-size: 13px;
-      font-weight: 500;
-      pointer-events: none;
-      white-space: nowrap;
-      opacity: 0;
-      box-shadow: 0 8px 24px rgba(140, 29, 67, 0.14);
-      transition: opacity 0.45s ease;
-      z-index: 88;
+      position: fixed; top: max(18px, env(safe-area-inset-top, 16px)); left: 50%;
+      transform: translateX(-50%); padding: 8px 18px; border-radius: 999px;
+      background: rgba(255, 253, 253, 0.9); border: 1px solid rgba(156, 98, 114, 0.28);
+      color: var(--rose-ink); font-family: var(--font-sans); font-size: 12.5px; letter-spacing: 0.08em;
+      pointer-events: none; white-space: nowrap; opacity: 0; transition: opacity 0.45s ease; z-index: 88;
     }
     .tear-hint-pill.visible { opacity: 1; }
-
     .tear-toolbar {
-      position: fixed;
-      left: 50%;
-      bottom: max(22px, env(safe-area-inset-bottom, 18px));
-      transform: translateX(-50%);
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      padding: 6px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid rgba(212, 77, 122, 0.26);
-      backdrop-filter: blur(12px);
-      box-shadow: 0 12px 30px rgba(140, 29, 67, 0.16);
-      z-index: 88;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.4s ease;
+      position: fixed; left: 50%; bottom: max(22px, env(safe-area-inset-bottom, 18px));
+      transform: translateX(-50%); display: flex; align-items: center; gap: 4px; padding: 6px;
+      border-radius: 999px; background: rgba(255, 253, 253, 0.92);
+      border: 1px solid rgba(156, 98, 114, 0.26); backdrop-filter: blur(12px);
+      box-shadow: 0 10px 26px rgba(96, 56, 68, 0.14); z-index: 88;
+      opacity: 0; pointer-events: none; transition: opacity 0.4s ease;
     }
     .tear-toolbar.visible { opacity: 1; pointer-events: auto; }
     .tb-btn {
-      border: none;
-      background: transparent;
-      color: var(--ink-soft);
-      font-family: var(--font-ui);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 8px 15px;
-      border-radius: 999px;
-      cursor: pointer;
-      white-space: nowrap;
+      border: none; background: transparent; color: var(--ink-soft);
+      font-family: var(--font-sans); font-size: 13px; letter-spacing: 0.08em;
+      padding: 8px 16px; border-radius: 999px; cursor: pointer; white-space: nowrap;
       transition: background 0.18s ease, color 0.18s ease;
     }
-    .tb-btn:hover { background: #ffeaf2; color: var(--rose-deep); }
-    .tb-btn.active { background: var(--rose-mid); color: #ffffff; }
-    .tb-sep { width: 1px; height: 18px; background: rgba(212, 77, 122, 0.22); }
+    .tb-btn:hover { background: #f2e8eb; color: var(--rose-ink); }
+    .tb-btn.active { background: var(--rose-ink); color: #ffffff; }
+    .tb-sep { width: 1px; height: 18px; background: rgba(156, 98, 114, 0.22); }
 
     .wax-shard {
-      position: fixed;
-      border-radius: 30% 70% 50% 50%;
-      background: linear-gradient(135deg, #ff79ac, #b8245a);
-      box-shadow: 0 4px 10px rgba(164, 38, 86, 0.35);
-      pointer-events: none;
-      z-index: 50;
+      position: fixed; border-radius: 30% 70% 50% 50%;
+      background: linear-gradient(135deg, #be7d8e, #78394a);
+      box-shadow: 0 3px 8px rgba(96, 40, 56, 0.28); pointer-events: none; z-index: 50;
     }
   </style>
 </head>
@@ -1430,10 +928,10 @@
     <canvas id="petalCanvas"></canvas>
     <div class="center-aura" id="centerAura"></div>
 
-    <!-- Top controls (no bottom-left stats!) -->
-    <button class="read-tear-btn" id="readTearBtn">Tear Paper</button>
+    <!-- Top controls (no stats!) -->
+    <button class="read-tear-btn" id="readTearBtn">撕信</button>
     <div class="hud-top">
-      <button class="icon-btn" id="soundBtn" title="Toggle Sound" aria-label="Toggle sound">
+      <button class="icon-btn" id="soundBtn" title="声音开关" aria-label="声音开关">
         <svg id="soundIconOn" viewBox="0 0 24 24">
           <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
           <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
@@ -1445,7 +943,7 @@
           <line x1="17" y1="9" x2="23" y2="15"></line>
         </svg>
       </button>
-      <button class="icon-btn" id="replayBtn" title="Replay from start" aria-label="Replay from start">
+      <button class="icon-btn" id="replayBtn" title="重新开始" aria-label="重新开始">
         <svg viewBox="0 0 24 24">
           <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
           <path d="M3 3v5h5"></path>
@@ -1453,270 +951,293 @@
       </button>
     </div>
 
-    <!-- Opening title -->
+    <!-- Opening title (echoing PDF motif) -->
     <div class="opening-title" id="openingTitle">
-      <div class="eyebrow">A Little Secret</div>
-      <div class="main">For Someone Special</div>
+      <div class="eyebrow">故事的开头</div>
+      <div class="main">你是太阳，我是地球</div>
     </div>
 
-    <!-- Step 1: Realistic Botanical Garden Rose Growing from a Clear Glass Vase -->
-    <div class="rose-layer" id="roseLayer">
-      <svg id="roseSvg" viewBox="0 0 380 620" xmlns="http://www.w3.org/2000/svg">
+    <!-- Step 1: Lush Desaturated Dusty-Rose Bouquet in Clear Glass Vase -->
+    <div class="bouquet-layer" id="bouquetLayer">
+      <svg id="bouquetSvg" viewBox="0 0 420 620" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <!-- Stem & Leaves -->
-          <linearGradient id="stemGrad" x1="0" y1="1" x2="0" y2="0">
-            <stop offset="0%" stop-color="#1f4d2e" />
-            <stop offset="50%" stop-color="#357547" />
-            <stop offset="100%" stop-color="#53945d" />
+          <!-- Muted botanical sage foliage -->
+          <linearGradient id="stemSage" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="#3b4d3f" />
+            <stop offset="52%" stop-color="#536b57" />
+            <stop offset="100%" stop-color="#6f8772" />
           </linearGradient>
-          <linearGradient id="leafLight" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#69ac6b" />
-            <stop offset="52%" stop-color="#3b7f4a" />
-            <stop offset="100%" stop-color="#1f4d2d" />
+          <linearGradient id="leafSage" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#87a08a" />
+            <stop offset="55%" stop-color="#5f7863" />
+            <stop offset="100%" stop-color="#3e5242" />
           </linearGradient>
-          <linearGradient id="leafDark" x1="1" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#56985a" />
-            <stop offset="58%" stop-color="#2e6a3c" />
-            <stop offset="100%" stop-color="#183f23" />
+          <linearGradient id="leafSageDark" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#769079" />
+            <stop offset="60%" stop-color="#4e6552" />
+            <stop offset="100%" stop-color="#344638" />
           </linearGradient>
 
-          <!-- Realistic Layered Pink/Rose Garden Petals -->
-          <radialGradient id="petalOuterBack" cx="50%" cy="22%" r="78%">
-            <stop offset="0%" stop-color="#ffd9e6" />
-            <stop offset="38%" stop-color="#f285ab" />
-            <stop offset="78%" stop-color="#c9366a" />
-            <stop offset="100%" stop-color="#8b1843" />
+          <!-- Desaturated Dusty Rose Palette -->
+          <radialGradient id="dustyOuter" cx="50%" cy="22%" r="78%">
+            <stop offset="0%" stop-color="#f0dfe3" />
+            <stop offset="40%" stop-color="#cfa4b0" />
+            <stop offset="78%" stop-color="#a26878" />
+            <stop offset="100%" stop-color="#6f3e4d" />
           </radialGradient>
-          <radialGradient id="petalWingLeft" cx="28%" cy="26%" r="78%">
-            <stop offset="0%" stop-color="#ffe7ef" />
-            <stop offset="32%" stop-color="#f698b9" />
-            <stop offset="72%" stop-color="#d44577" />
-            <stop offset="100%" stop-color="#961a48" />
+          <radialGradient id="dustyMid" cx="46%" cy="24%" r="78%">
+            <stop offset="0%" stop-color="#f6eaed" />
+            <stop offset="36%" stop-color="#d7b0bb" />
+            <stop offset="74%" stop-color="#ad7484" />
+            <stop offset="100%" stop-color="#754151" />
           </radialGradient>
-          <radialGradient id="petalWingRight" cx="72%" cy="26%" r="78%">
-            <stop offset="0%" stop-color="#ffe4ee" />
-            <stop offset="32%" stop-color="#f592b5" />
-            <stop offset="72%" stop-color="#ce3d70" />
-            <stop offset="100%" stop-color="#8e1743" />
-          </radialGradient>
-          <radialGradient id="petalFrontBowl" cx="50%" cy="18%" r="82%">
-            <stop offset="0%" stop-color="#fff0f5" />
-            <stop offset="28%" stop-color="#f9a7c4" />
-            <stop offset="68%" stop-color="#d94e7e" />
-            <stop offset="100%" stop-color="#941845" />
-          </radialGradient>
-          <radialGradient id="petalInnerDeep" cx="46%" cy="32%" r="74%">
-            <stop offset="0%" stop-color="#ffd4e3" />
-            <stop offset="36%" stop-color="#ee6f9c" />
-            <stop offset="74%" stop-color="#b82358" />
-            <stop offset="100%" stop-color="#6e0e32" />
-          </radialGradient>
-          <radialGradient id="petalHeartCore" cx="48%" cy="42%" r="64%">
-            <stop offset="0%" stop-color="#ffeff4" />
-            <stop offset="34%" stop-color="#f68bb0" />
-            <stop offset="72%" stop-color="#c92e64" />
-            <stop offset="100%" stop-color="#7c1038" />
+          <radialGradient id="dustyCore" cx="48%" cy="40%" r="65%">
+            <stop offset="0%" stop-color="#faf3f5" />
+            <stop offset="38%" stop-color="#cfa2ae" />
+            <stop offset="76%" stop-color="#945668" />
+            <stop offset="100%" stop-color="#5f2f3e" />
           </radialGradient>
 
-          <!-- Clear Glass Vase & Water -->
+          <!-- Soft Ivory-Cream Garden Rose -->
+          <radialGradient id="ivoryOuter" cx="50%" cy="22%" r="78%">
+            <stop offset="0%" stop-color="#fffefd" />
+            <stop offset="45%" stop-color="#efe3e1" />
+            <stop offset="82%" stop-color="#d4b9ba" />
+            <stop offset="100%" stop-color="#a88388" />
+          </radialGradient>
+          <radialGradient id="ivoryCore" cx="48%" cy="40%" r="66%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="44%" stop-color="#e9d2d4" />
+            <stop offset="82%" stop-color="#bf959c" />
+            <stop offset="100%" stop-color="#8b5e68" />
+          </radialGradient>
+
+          <!-- Muted Mauve-Berry Accent Rose -->
+          <radialGradient id="mauveOuter" cx="50%" cy="22%" r="78%">
+            <stop offset="0%" stop-color="#ebd6dc" />
+            <stop offset="42%" stop-color="#be8a98" />
+            <stop offset="78%" stop-color="#8e5263" />
+            <stop offset="100%" stop-color="#5c2d3b" />
+          </radialGradient>
+          <radialGradient id="mauveCore" cx="48%" cy="40%" r="65%">
+            <stop offset="0%" stop-color="#f5e6ea" />
+            <stop offset="40%" stop-color="#b98190" />
+            <stop offset="78%" stop-color="#824557" />
+            <stop offset="100%" stop-color="#4e2331" />
+          </radialGradient>
+
+          <!-- Clear Glass Vase & Muted Ribbon -->
           <linearGradient id="vaseGlass" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="rgba(255,255,255,0.68)" />
-            <stop offset="22%" stop-color="rgba(255,255,255,0.92)" />
-            <stop offset="48%" stop-color="rgba(248,220,232,0.34)" />
-            <stop offset="78%" stop-color="rgba(255,255,255,0.78)" />
-            <stop offset="100%" stop-color="rgba(232,190,208,0.48)" />
+            <stop offset="0%" stop-color="rgba(255,255,255,0.62)" />
+            <stop offset="22%" stop-color="rgba(255,255,255,0.9)" />
+            <stop offset="50%" stop-color="rgba(226,208,214,0.28)" />
+            <stop offset="78%" stop-color="rgba(255,255,255,0.75)" />
+            <stop offset="100%" stop-color="rgba(204,180,188,0.44)" />
           </linearGradient>
           <linearGradient id="vaseWater" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="rgba(255,222,235,0.48)" />
-            <stop offset="100%" stop-color="rgba(220,164,188,0.52)" />
+            <stop offset="0%" stop-color="rgba(232,216,220,0.44)" />
+            <stop offset="100%" stop-color="rgba(192,166,174,0.48)" />
           </linearGradient>
-          <linearGradient id="ribbonPink" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#d45281" />
-            <stop offset="38%" stop-color="#f79ec0" />
-            <stop offset="56%" stop-color="#ffd8e7" />
-            <stop offset="82%" stop-color="#e5759e" />
-            <stop offset="100%" stop-color="#bf4070" />
+          <linearGradient id="ribbonMuted" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#9e717e" />
+            <stop offset="40%" stop-color="#cfaab4" />
+            <stop offset="58%" stop-color="#e8d6db" />
+            <stop offset="84%" stop-color="#b78a97" />
+            <stop offset="100%" stop-color="#8d606d" />
           </linearGradient>
-          <radialGradient id="bloomGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="rgba(255,255,255,0.92)" />
-            <stop offset="55%" stop-color="rgba(255,188,214,0.36)" />
-            <stop offset="100%" stop-color="rgba(255,188,214,0)" />
-          </radialGradient>
+
+          <!-- Reusable High-Centered Garden Rose Templates (centered strictly at 0,0!) -->
+          <g id="roseDusty">
+            <!-- Calyx -->
+            <path d="M-12,34 C-28,40 -42,30 -48,20 C-30,26 -18,30 -6,28 Z" fill="#4f6653" />
+            <path d="M12,34 C28,40 42,30 48,20 C30,26 18,30 6,28 Z" fill="#485e4c" />
+            <!-- Outer guard petals -->
+            <path d="M-28,2 C-42,-36 -18,-62 0,-58 C20,-62 42,-36 28,2 Z" fill="url(#dustyOuter)" stroke="rgba(255,248,250,0.6)" stroke-width="0.9" />
+            <path d="M-8,22 C-48,28 -70,-4 -58,-34 C-50,-54 -20,-52 -4,-20 Z" fill="url(#dustyMid)" stroke="rgba(255,248,250,0.65)" stroke-width="0.95" />
+            <path d="M8,22 C48,28 70,-4 58,-34 C50,-54 20,-52 4,-20 Z" fill="url(#dustyMid)" stroke="rgba(255,248,250,0.65)" stroke-width="0.95" />
+            <path d="M-4,34 C-40,46 -68,22 -60,-10 C-54,-26 -24,-20 -8,4 Z" fill="url(#dustyOuter)" stroke="rgba(255,250,252,0.72)" stroke-width="1" />
+            <path d="M4,34 C40,46 68,22 60,-10 C54,-26 24,-20 8,4 Z" fill="url(#dustyOuter)" stroke="rgba(255,250,252,0.72)" stroke-width="1" />
+            <!-- Mid-cup velvet petals -->
+            <path d="M-10,28 C-42,24 -50,-8 -28,-28 C-14,-40 6,-24 8,6 Z" fill="url(#dustyMid)" stroke="rgba(255,248,250,0.75)" stroke-width="1" />
+            <path d="M10,28 C42,24 50,-8 28,-28 C14,-40 -6,-24 -8,6 Z" fill="url(#dustyMid)" stroke="rgba(255,248,250,0.75)" stroke-width="1" />
+            <path d="M-34,16 C-26,-4 26,-4 34,16 C36,38 -36,38 -34,16 Z" fill="url(#dustyMid)" stroke="rgba(255,250,252,0.8)" stroke-width="1.15" />
+            <!-- Classic tight rose spiral heart -->
+            <ellipse cx="0" cy="-10" rx="23" ry="19" fill="url(#dustyCore)" />
+            <path d="M-18,-8 C-21,-29 6,-35 16,-17 C18,-8 9,2 -2,0 C-11,-1 -13,-10 -8,-17"
+                  fill="url(#dustyMid)" stroke="rgba(255,248,250,0.82)" stroke-width="1.15" stroke-linecap="round" />
+            <path d="M-8,-12 C-10,-23 8,-24 9,-11 C9,-3 -4,-2 -5,-10 C-6,-15 3,-16 4,-10"
+                  fill="none" stroke="#fbf5f7" stroke-width="1.8" stroke-linecap="round" opacity="0.9" />
+          </g>
+
+          <g id="roseIvory">
+            <path d="M-10,30 C-24,36 -36,26 -42,16 C-26,22 -16,25 -5,24 Z" fill="#526956" />
+            <path d="M10,30 C24,36 36,26 42,16 C26,22 16,25 5,24 Z" fill="#4a5f4e" />
+            <path d="M-24,2 C-36,-32 -16,-54 0,-50 C16,-54 36,-32 24,2 Z" fill="url(#ivoryOuter)" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
+            <path d="M-6,20 C-42,24 -60,-2 -50,-28 C-42,-46 -18,-44 -4,-16 Z" fill="url(#ivoryOuter)" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
+            <path d="M6,20 C42,24 60,-2 50,-28 C42,-46 18,-44 4,-16 Z" fill="url(#ivoryOuter)" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
+            <path d="M-3,30 C-34,40 -58,18 -52,-8 C-46,-22 -20,-16 -6,4 Z" fill="url(#ivoryOuter)" stroke="rgba(255,255,255,0.9)" stroke-width="1" />
+            <path d="M3,30 C34,40 58,18 52,-8 C46,-22 20,-16 6,4 Z" fill="url(#ivoryOuter)" stroke="rgba(255,255,255,0.9)" stroke-width="1" />
+            <path d="M-28,14 C-22,-2 22,-2 28,14 C30,34 -30,34 -28,14 Z" fill="url(#ivoryOuter)" stroke="rgba(255,255,255,0.92)" stroke-width="1.1" />
+            <ellipse cx="0" cy="-9" rx="19" ry="16" fill="url(#ivoryCore)" />
+            <path d="M-15,-7 C-18,-25 5,-30 13,-14 C15,-7 7,2 -1,0 C-9,-1 -11,-9 -6,-15"
+                  fill="url(#ivoryOuter)" stroke="rgba(255,255,255,0.92)" stroke-width="1.1" stroke-linecap="round" />
+            <path d="M-7,-10 C-9,-20 7,-21 8,-9 C8,-2 -3,-1 -4,-8"
+                  fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" />
+          </g>
+
+          <g id="roseMauve">
+            <path d="M-10,30 C-24,36 -36,26 -42,16 C-26,22 -16,25 -5,24 Z" fill="#4b614f" />
+            <path d="M10,30 C24,36 36,26 42,16 C26,22 16,25 5,24 Z" fill="#435747" />
+            <path d="M-24,2 C-36,-32 -16,-54 0,-50 C16,-54 36,-32 24,2 Z" fill="url(#mauveOuter)" stroke="rgba(248,236,240,0.58)" stroke-width="0.9" />
+            <path d="M-6,20 C-42,24 -60,-2 -50,-28 C-42,-46 -18,-44 -4,-16 Z" fill="url(#mauveOuter)" stroke="rgba(248,236,240,0.62)" stroke-width="0.9" />
+            <path d="M6,20 C42,24 60,-2 50,-28 C42,-46 18,-44 4,-16 Z" fill="url(#mauveOuter)" stroke="rgba(248,236,240,0.62)" stroke-width="0.9" />
+            <path d="M-3,30 C-34,40 -58,18 -52,-8 C-46,-22 -20,-16 -6,4 Z" fill="url(#mauveOuter)" stroke="rgba(248,236,240,0.68)" stroke-width="1" />
+            <path d="M3,30 C34,40 58,18 52,-8 C46,-22 20,-16 6,4 Z" fill="url(#mauveOuter)" stroke="rgba(248,236,240,0.68)" stroke-width="1" />
+            <path d="M-28,14 C-22,-2 22,-2 28,14 C30,34 -30,34 -28,14 Z" fill="url(#mauveOuter)" stroke="rgba(248,236,240,0.72)" stroke-width="1.1" />
+            <ellipse cx="0" cy="-9" rx="19" ry="16" fill="url(#mauveCore)" />
+            <path d="M-15,-7 C-18,-25 5,-30 13,-14 C15,-7 7,2 -1,0 C-9,-1 -11,-9 -6,-15"
+                  fill="url(#mauveOuter)" stroke="rgba(248,236,240,0.75)" stroke-width="1.1" stroke-linecap="round" />
+            <path d="M-7,-10 C-9,-20 7,-21 8,-9 C8,-2 -3,-1 -4,-8"
+                  fill="none" stroke="#f7ecef" stroke-width="1.6" stroke-linecap="round" opacity="0.9" />
+          </g>
+
+          <g id="roseBud">
+            <path d="M-2,16 C-18,12 -22,-8 -10,-26 C-2,-34 2,-34 10,-26 C22,-8 18,12 2,16 Z" fill="url(#dustyMid)" stroke="rgba(255,248,250,0.68)" stroke-width="0.9" />
+            <path d="M-10,8 C-14,-8 -2,-20 6,-18 C12,-10 10,6 -2,12 Z" fill="url(#dustyOuter)" stroke="rgba(255,248,250,0.6)" stroke-width="0.8" />
+            <path d="M-4,16 C-16,10 -18,-2 -14,-10 C-8,0 -4,8 0,14 Z" fill="#4f6653" />
+            <path d="M4,16 C16,10 18,-2 14,-10 C8,0 4,8 0,14 Z" fill="#485e4c" />
+            <ellipse cx="0" cy="18" rx="6" ry="5" fill="#4f6653" />
+          </g>
         </defs>
 
-        <!-- Soft ground shadow beneath vase -->
-        <ellipse cx="190" cy="594" rx="74" ry="12" fill="rgba(164,62,102,0.16)" />
+        <!-- Vase shadow -->
+        <ellipse cx="210" cy="596" rx="76" ry="11" fill="rgba(96,56,68,0.13)" />
 
-        <!-- Submerged stem hint inside vase -->
-        <path d="M190,574 C186,542 192,510 190,468" stroke="rgba(42,102,58,0.46)" stroke-width="6.5" fill="none" stroke-linecap="round" />
+        <!-- Submerged stems inside vase -->
+        <g opacity="0.42" stroke="#3f5443" stroke-linecap="round" fill="none">
+          <path d="M210,468 L210,578" stroke-width="5.5" />
+          <path d="M206,468 L228,572" stroke-width="4.5" />
+          <path d="M214,468 L192,570" stroke-width="4.5" />
+          <path d="M202,468 L244,562" stroke-width="4" />
+          <path d="M218,468 L178,562" stroke-width="4" />
+        </g>
 
-        <!-- Swaying Rose Plant -->
-        <g class="rose-sway">
-          <!-- Graceful Stem -->
-          <path class="stem-path" d="M190,478 C184,418 202,354 190,282 C185,252 188,236 190,218"
-                stroke="url(#stemGrad)" stroke-width="7.2" fill="none" stroke-linecap="round" />
+        <!-- Entire Bouquet swaying gently from vase neck -->
+        <g class="bouquet-sway">
+          <!-- Growing Stems fanning organically into a lush bouquet dome -->
+          <path class="stem-draw s1" d="M210,470 C208,360 212,268 210,188" stroke="url(#stemSage)" stroke-width="6.2" fill="none" stroke-linecap="round" />
+          <path class="stem-draw s2" d="M206,470 C186,386 158,300 138,236" stroke="url(#stemSage)" stroke-width="5.2" fill="none" stroke-linecap="round" />
+          <path class="stem-draw s3" d="M214,470 C234,386 262,300 282,238" stroke="url(#stemSage)" stroke-width="5.2" fill="none" stroke-linecap="round" />
+          <path class="stem-draw s4" d="M204,470 C182,412 164,360 156,314" stroke="url(#stemSage)" stroke-width="4.8" fill="none" stroke-linecap="round" />
+          <path class="stem-draw s5" d="M216,470 C238,412 256,360 266,316" stroke="url(#stemSage)" stroke-width="4.8" fill="none" stroke-linecap="round" />
+          <path class="stem-draw s6" d="M202,470 C166,408 134,344 108,296" stroke="url(#stemSage)" stroke-width="3.8" fill="none" stroke-linecap="round" />
+          <path class="stem-draw s7" d="M218,470 C254,408 286,344 312,292" stroke="url(#stemSage)" stroke-width="3.8" fill="none" stroke-linecap="round" />
 
-          <!-- Subtle thorns -->
-          <path class="thorn thorn-1" d="M190,418 L176,410 L189,406 Z" fill="#326c3f" />
-          <path class="thorn thorn-2" d="M194,358 L208,349 L194,346 Z" fill="#367244" />
-          <path class="thorn thorn-3" d="M189,292 L177,286 L188,282 Z" fill="#41814e" />
-
-          <!-- Left Compound Rose Leaf (3 serrated-feeling pointed leaflets) -->
-          <g class="leaf-cluster l1" transform="translate(189, 386)">
-            <path d="M0,0 L-22,-10" stroke="#2d663a" stroke-width="3" stroke-linecap="round" />
-            <!-- Terminal leaflet -->
-            <path d="M-20,-9 C-44,-22 -72,-20 -92,-6 C-74,10 -44,12 -20,-9 Z" fill="url(#leafLight)" />
-            <path d="M-22,-9 C-44,-12 -66,-10 -86,-6" stroke="rgba(220,248,214,0.55)" stroke-width="1.2" fill="none" />
-            <!-- Upper side leaflet -->
-            <path d="M-16,-7 C-24,-30 -40,-46 -58,-48 C-56,-26 -38,-12 -16,-7 Z" fill="url(#leafDark)" />
-            <path d="M-18,-9 C-30,-22 -42,-34 -54,-44" stroke="rgba(210,242,204,0.48)" stroke-width="1" fill="none" />
-            <!-- Lower side leaflet -->
-            <path d="M-16,-6 C-22,14 -34,26 -50,28 C-48,8 -34,-2 -16,-6 Z" fill="url(#leafDark)" />
-            <path d="M-18,-5 C-28,6 -36,15 -46,24" stroke="rgba(210,242,204,0.42)" stroke-width="1" fill="none" />
+          <!-- Sage Eucalyptus & Rose Leaves (nested outer translate -> inner scale at 0,0!) -->
+          <g transform="translate(178, 392) rotate(-32)">
+            <g class="foliage-anim f1">
+              <path d="M0,0 C-28,-16 -60,-18 -82,-4 C-62,14 -30,18 0,0 Z" fill="url(#leafSage)" />
+              <path d="M-2,0 C-26,-6 -52,-6 -74,-3" stroke="rgba(235,244,234,0.45)" stroke-width="1" fill="none" />
+              <path d="M-12,-4 C-20,-24 -36,-36 -52,-38 C-48,-18 -32,-8 -12,-4 Z" fill="url(#leafSageDark)" />
+            </g>
+          </g>
+          <g transform="translate(242, 392) rotate(32)">
+            <g class="foliage-anim f2">
+              <path d="M0,0 C28,-16 60,-18 82,-4 C62,14 30,18 0,0 Z" fill="url(#leafSage)" />
+              <path d="M2,0 C26,-6 52,-6 74,-3" stroke="rgba(235,244,234,0.45)" stroke-width="1" fill="none" />
+              <path d="M12,-4 C20,-24 36,-36 52,-38 C48,-18 32,-8 12,-4 Z" fill="url(#leafSageDark)" />
+            </g>
+          </g>
+          <g transform="translate(128, 286) rotate(-52)">
+            <g class="foliage-anim f3">
+              <path d="M0,0 C-20,-20 -36,-44 -34,-64 C-14,-54 2,-30 0,0 Z" fill="url(#leafSageDark)" />
+              <path d="M-10,-20 C-26,-26 -42,-28 -52,-20 C-38,-10 -22,-8 -10,-20 Z" fill="url(#leafSage)" />
+            </g>
+          </g>
+          <g transform="translate(292, 286) rotate(52)">
+            <g class="foliage-anim f4">
+              <path d="M0,0 C20,-20 36,-44 34,-64 C14,-54 -2,-30 0,0 Z" fill="url(#leafSageDark)" />
+              <path d="M10,-20 C26,-26 42,-28 52,-20 C38,-10 22,-8 10,-20 Z" fill="url(#leafSage)" />
+            </g>
+          </g>
+          <g transform="translate(210, 250)">
+            <g class="foliage-anim f5">
+              <path d="M0,0 C-26,-16 -46,-42 -42,-72 C-18,-56 -4,-30 0,0 Z" fill="url(#leafSageDark)" opacity="0.88" />
+              <path d="M0,0 C26,-16 46,-42 42,-72 C18,-56 4,-30 0,0 Z" fill="url(#leafSageDark)" opacity="0.88" />
+            </g>
           </g>
 
-          <!-- Right Compound Rose Leaf -->
-          <g class="leaf-cluster right l2" transform="translate(193, 326)">
-            <path d="M0,0 L24,-12" stroke="#2d663a" stroke-width="3" stroke-linecap="round" />
-            <!-- Terminal leaflet -->
-            <path d="M22,-11 C46,-26 76,-26 96,-12 C78,8 46,10 22,-11 Z" fill="url(#leafLight)" />
-            <path d="M24,-11 C46,-16 68,-16 90,-12" stroke="rgba(220,248,214,0.58)" stroke-width="1.2" fill="none" />
-            <!-- Upper side leaflet -->
-            <path d="M18,-9 C26,-32 42,-48 60,-52 C58,-28 40,-14 18,-9 Z" fill="url(#leafDark)" />
-            <path d="M20,-11 C32,-24 44,-36 56,-47" stroke="rgba(210,242,204,0.48)" stroke-width="1" fill="none" />
-            <!-- Lower side leaflet -->
-            <path d="M18,-8 C24,14 36,26 52,28 C50,8 36,-4 18,-8 Z" fill="url(#leafDark)" />
-            <path d="M20,-7 C30,4 38,14 48,23" stroke="rgba(210,242,204,0.42)" stroke-width="1" fill="none" />
+          <!-- Delicate Baby's Breath Sprigs (tiny pearl-white dots) -->
+          <g class="babys-breath" fill="#fffdfd" stroke="rgba(180,152,160,0.45)" stroke-width="0.6">
+            <circle cx="96" cy="240" r="4.5" /><circle cx="110" cy="222" r="3.8" /><circle cx="102" cy="258" r="3.5" />
+            <circle cx="152" cy="186" r="4.2" /><circle cx="168" cy="168" r="3.6" /><circle cx="144" cy="202" r="3.2" />
+            <circle cx="256" cy="172" r="4.2" /><circle cx="272" cy="188" r="3.8" /><circle cx="246" cy="156" r="3.4" />
+            <circle cx="322" cy="236" r="4.6" /><circle cx="308" cy="218" r="3.8" /><circle cx="330" cy="254" r="3.4" />
+            <circle cx="122" cy="340" r="4" /><circle cx="136" cy="356" r="3.4" />
+            <circle cx="298" cy="338" r="4" /><circle cx="284" cy="354" r="3.4" />
           </g>
 
-          <!-- Smaller upper leaflet -->
-          <g class="leaf-cluster l3" transform="translate(188, 272)">
-            <path d="M0,0 C-18,-6 -36,-22 -48,-36 C-28,-36 -10,-22 0,0 Z" fill="url(#leafLight)" />
-            <path d="M-2,-2 C-16,-12 -29,-23 -42,-32" stroke="rgba(220,248,214,0.52)" stroke-width="1" fill="none" />
+          <!-- ===== 5 LUSH ROSES + 2 BUDS (ALL STRICTLY ANCHORED AT STEM TIPS!) ===== -->
+          <!-- Back-flanking Buds -->
+          <g transform="translate(108, 294) rotate(-32) scale(0.95)">
+            <g class="bloom-anim b6"><use href="#roseBud" /></g>
+          </g>
+          <g transform="translate(312, 290) rotate(32) scale(0.95)">
+            <g class="bloom-anim b7"><use href="#roseBud" /></g>
           </g>
 
-          <!-- ========== HIGH-CENTERED REALISTIC GARDEN ROSE HEAD ========== -->
-          <g class="rose-head" transform="translate(190, 174)">
-            <!-- Soft sunlit glow behind blossom -->
-            <circle cx="0" cy="-6" r="110" fill="url(#bloomGlow)" />
+          <!-- Upper-Left Ivory Garden Rose -->
+          <g transform="translate(138, 232) rotate(-18) scale(0.96)">
+            <g class="bloom-anim b2"><use href="#roseIvory" /></g>
+          </g>
+          <!-- Upper-Right Mauve Garden Rose -->
+          <g transform="translate(282, 234) rotate(18) scale(0.96)">
+            <g class="bloom-anim b3"><use href="#roseMauve" /></g>
+          </g>
 
-            <!-- Green calyx & reflexed sepals beneath rose -->
-            <g class="rose-sepals">
-              <path d="M-8,46 C-34,54 -56,42 -68,26 C-44,34 -24,38 -6,38 Z" fill="#2d6b3b" />
-              <path d="M8,46 C34,54 56,42 68,26 C44,34 24,38 6,38 Z" fill="#285f34" />
-              <path d="M-4,44 C-16,64 -26,72 -32,80 C-16,72 -4,60 0,46 Z" fill="#3a8149" />
-              <path d="M4,44 C16,64 26,72 32,80 C16,72 4,60 0,46 Z" fill="#337441" />
-              <!-- Swollen hip base -->
-              <ellipse cx="0" cy="46" rx="14" ry="11" fill="#3a7d48" />
-            </g>
+          <!-- Center Hero Dusty Rose -->
+          <g transform="translate(210, 182) scale(1.16)">
+            <g class="bloom-anim b1"><use href="#roseDusty" /></g>
+          </g>
 
-            <!-- RING 1: Outer reflexed guard petals (full lush rose silhouette) -->
-            <g class="rose-ring-outer">
-              <!-- Top-back wide scalloped petal -->
-              <path d="M-38,-2 C-52,-46 -26,-78 0,-74 C28,-78 52,-46 38,-2 C20,22 -20,22 -38,-2 Z"
-                    fill="url(#petalOuterBack)" stroke="rgba(255,235,243,0.65)" stroke-width="1" />
-              <!-- Back-left broad outer petal -->
-              <path d="M-10,28 C-56,34 -88,-4 -76,-42 C-66,-68 -28,-68 -8,-28 C4,-2 4,20 -10,28 Z"
-                    fill="url(#petalWingLeft)" stroke="rgba(255,238,244,0.72)" stroke-width="1.1" />
-              <!-- Back-right broad outer petal -->
-              <path d="M10,28 C56,34 88,-4 76,-42 C66,-68 28,-68 8,-28 C-4,-2 -4,20 10,28 Z"
-                    fill="url(#petalWingRight)" stroke="rgba(255,238,244,0.72)" stroke-width="1.1" />
-              <!-- Lower-left flared wing petal -->
-              <path d="M-4,44 C-48,58 -86,28 -78,-12 C-70,-34 -34,-26 -14,2 C0,22 6,38 -4,44 Z"
-                    fill="url(#petalWingLeft)" stroke="rgba(255,242,247,0.78)" stroke-width="1.2" />
-              <!-- Lower-right flared wing petal -->
-              <path d="M4,44 C48,58 86,28 78,-12 C70,-34 34,-26 14,2 C0,22 -6,38 4,44 Z"
-                    fill="url(#petalWingRight)" stroke="rgba(255,242,247,0.78)" stroke-width="1.2" />
-            </g>
-
-            <!-- RING 2: Mid-cup overlapping velvet petals -->
-            <g class="rose-ring-mid">
-              <!-- Mid back-left petal -->
-              <path d="M-28,10 C-56,-22 -42,-58 -8,-56 C14,-54 16,-24 0,8 Z"
-                    fill="url(#petalInnerDeep)" stroke="rgba(255,228,238,0.68)" stroke-width="1" />
-              <!-- Mid back-right petal -->
-              <path d="M28,10 C56,-22 42,-58 8,-56 C-14,-54 -16,-24 0,8 Z"
-                    fill="url(#petalInnerDeep)" stroke="rgba(255,228,238,0.68)" stroke-width="1" />
-              <!-- Mid left embracing petal -->
-              <path d="M-12,38 C-54,32 -66,-8 -40,-34 C-22,-52 6,-32 10,8 C12,26 4,40 -12,38 Z"
-                    fill="url(#petalFrontBowl)" stroke="rgba(255,244,248,0.82)" stroke-width="1.15" />
-              <!-- Mid right embracing petal -->
-              <path d="M12,38 C54,32 66,-8 40,-34 C22,-52 -6,-32 -10,8 C-12,26 -4,40 12,38 Z"
-                    fill="url(#petalFrontBowl)" stroke="rgba(255,244,248,0.82)" stroke-width="1.15" />
-              <!-- Center-front broad velvety lip petal -->
-              <path d="M-42,22 C-34,-2 34,-2 42,22 C44,48 -44,48 -42,22 Z"
-                    fill="url(#petalFrontBowl)" stroke="rgba(255,244,248,0.85)" stroke-width="1.3" />
-              <!-- Delicate rolled bottom-front edge shadow -->
-              <path d="M-36,24 C-16,12 16,12 36,24" stroke="rgba(255,255,255,0.65)" stroke-width="1.4" fill="none" stroke-linecap="round" />
-            </g>
-
-            <!-- RING 3: Classic tight rose spiral center (unmistakable rose heart!) -->
-            <g class="rose-ring-inner" transform="translate(0, -10)">
-              <!-- Deep velvet inner bowl -->
-              <ellipse cx="0" cy="-6" rx="30" ry="26" fill="url(#petalInnerDeep)" />
-              <!-- Spiral petal A (left wrap) -->
-              <path d="M-24,-4 C-28,-32 8,-40 20,-18 C24,-8 12,6 -2,4 C-14,2 -18,-10 -12,-20"
-                    fill="url(#petalHeartCore)" stroke="rgba(255,238,245,0.88)" stroke-width="1.4" stroke-linecap="round" />
-              <!-- Spiral petal B (right wrap) -->
-              <path d="M22,-2 C24,-28 -6,-34 -16,-14 C-18,-2 -6,10 6,6 C16,2 18,-10 10,-16"
-                    fill="url(#petalInnerDeep)" stroke="rgba(255,238,245,0.82)" stroke-width="1.3" stroke-linecap="round" opacity="0.92" />
-              <!-- Tight signature inner swirl -->
-              <path d="M-11,-10 C-14,-25 11,-26 12,-10 C12,0 -5,2 -7,-8 C-8,-15 4,-16 5,-9 C5,-5 -1,-4 -2,-8"
-                    fill="none" stroke="#fff2f7" stroke-width="2.4" stroke-linecap="round" opacity="0.92" />
-              <circle cx="0" cy="-9" r="3.2" fill="#8d143f" opacity="0.72" />
-            </g>
-
-            <!-- Glistening morning dewdrops -->
-            <g class="dewdrop">
-              <ellipse cx="-52" cy="14" rx="4.2" ry="5" fill="rgba(255,255,255,0.72)" stroke="rgba(255,255,255,0.9)" stroke-width="0.6" />
-              <circle cx="-53.5" cy="12" r="1.4" fill="#ffffff" />
-              <ellipse cx="48" cy="-8" rx="3.4" ry="4" fill="rgba(255,255,255,0.7)" />
-              <circle cx="46.8" cy="-9.5" r="1.1" fill="#ffffff" />
-              <ellipse cx="-18" cy="34" rx="3" ry="3.4" fill="rgba(255,255,255,0.68)" />
-            </g>
+          <!-- Lower Front-Left Dusty Rose -->
+          <g transform="translate(154, 308) rotate(-20) scale(0.92)">
+            <g class="bloom-anim b4"><use href="#roseMauve" /></g>
+          </g>
+          <!-- Lower Front-Right Ivory Rose -->
+          <g transform="translate(266, 310) rotate(20) scale(0.94)">
+            <g class="bloom-anim b5"><use href="#roseIvory" /></g>
           </g>
         </g>
 
-        <!-- Clear Fluted Glass Vase in Foreground -->
-        <g class="vase-group">
-          <!-- Blush water fill -->
-          <path d="M138,510 C124,544 128,582 154,592 L226,592 C252,582 256,544 242,510 Z" fill="url(#vaseWater)" />
-          <ellipse cx="190" cy="510" rx="52" ry="8" fill="rgba(255,255,255,0.66)" stroke="rgba(220,164,188,0.45)" stroke-width="1" />
+        <!-- Clear Smoked-Glass Vase -->
+        <g class="vase-anim">
+          <path d="M148,510 C136,544 140,582 174,592 L246,592 C280,582 284,544 272,510 Z" fill="url(#vaseWater)" />
+          <ellipse cx="210" cy="510" rx="62" ry="8.5" fill="rgba(255,255,255,0.6)" stroke="rgba(182,150,160,0.4)" stroke-width="1" />
+          <path d="M168,446 L252,446 C248,480 288,512 276,558 C270,584 246,594 210,594 C174,594 150,584 144,558 C132,512 172,480 168,446 Z"
+                fill="url(#vaseGlass)" stroke="rgba(176,144,154,0.52)" stroke-width="1.5" />
+          <path d="M158,522 C152,544 154,568 170,582" stroke="rgba(255,255,255,0.84)" stroke-width="3.8" fill="none" stroke-linecap="round" />
+          <path d="M182,456 C180,492 168,522 174,570" stroke="rgba(255,255,255,0.5)" stroke-width="1.8" fill="none" stroke-linecap="round" />
+          <path d="M238,456 C240,492 252,522 246,570" stroke="rgba(255,255,255,0.38)" stroke-width="1.8" fill="none" stroke-linecap="round" />
+          <ellipse cx="210" cy="446" rx="42.5" ry="7" fill="rgba(255,255,255,0.46)" stroke="rgba(176,144,154,0.64)" stroke-width="1.7" />
+          <ellipse cx="210" cy="593" rx="38" ry="4.5" fill="none" stroke="rgba(176,144,154,0.38)" stroke-width="1.2" />
 
-          <!-- Glass vase silhouette -->
-          <path d="M158,452 L222,452 C218,484 256,514 246,558 C240,584 222,594 190,594 C158,594 140,584 134,558 C124,514 162,484 158,452 Z"
-                fill="url(#vaseGlass)" stroke="rgba(218,162,186,0.58)" stroke-width="1.6" />
-
-          <!-- Crisp glass specular reflections -->
-          <path d="M148,522 C142,544 144,568 158,582" stroke="rgba(255,255,255,0.88)" stroke-width="4" fill="none" stroke-linecap="round" />
-          <path d="M170,460 C168,494 156,524 162,570" stroke="rgba(255,255,255,0.55)" stroke-width="2" fill="none" stroke-linecap="round" />
-          <path d="M214,460 C216,494 230,526 224,572" stroke="rgba(255,255,255,0.42)" stroke-width="2" fill="none" stroke-linecap="round" />
-
-          <!-- Glass rim & foot -->
-          <ellipse cx="190" cy="452" rx="32.5" ry="6.5" fill="rgba(255,255,255,0.52)" stroke="rgba(212,148,176,0.72)" stroke-width="1.8" />
-          <ellipse cx="190" cy="593" rx="34" ry="4.5" fill="none" stroke="rgba(212,148,176,0.42)" stroke-width="1.2" />
-
-          <!-- Cute blush satin ribbon & bow tied on vase neck -->
-          <path d="M159,472 Q190,480 221,472 L222,481 Q190,490 158,481 Z" fill="url(#ribbonPink)" />
-          <!-- Left bow loop -->
-          <path d="M190,478 C172,464 158,476 168,488 C176,495 186,486 190,480 Z" fill="#f58eb3" stroke="#d85c8a" stroke-width="0.8" />
-          <!-- Right bow loop -->
-          <path d="M190,478 C208,464 222,476 212,488 C204,495 194,486 190,480 Z" fill="#f58eb3" stroke="#d85c8a" stroke-width="0.8" />
-          <!-- Bow tails -->
-          <path d="M188,482 C180,498 176,512 170,524 L177,521 C182,510 186,496 190,484 Z" fill="#e8739e" />
-          <path d="M192,482 C200,498 206,514 212,526 L204,522 C199,510 194,496 190,484 Z" fill="#e8739e" />
-          <!-- Center knot -->
-          <ellipse cx="190" cy="480" rx="6" ry="5" fill="#ffd2e3" stroke="#d85c8a" stroke-width="0.8" />
+          <!-- Muted dusty-rose satin ribbon & bow -->
+          <path d="M170,468 Q210,477 250,468 L252,477 Q210,486 168,477 Z" fill="url(#ribbonMuted)" />
+          <path d="M210,474 C190,460 176,472 186,484 C195,491 206,482 210,476 Z" fill="#c599a6" stroke="#996d7b" stroke-width="0.8" />
+          <path d="M210,474 C230,460 244,472 234,484 C225,491 214,482 210,476 Z" fill="#c599a6" stroke="#996d7b" stroke-width="0.8" />
+          <path d="M208,478 C199,496 195,512 188,526 L196,522 C202,510 206,494 210,480 Z" fill="#b48593" />
+          <path d="M212,478 C221,496 225,512 232,526 L224,522 C218,510 214,494 210,480 Z" fill="#b48593" />
+          <ellipse cx="210" cy="476" rx="6" ry="5" fill="#e5d0d6" stroke="#996d7b" stroke-width="0.8" />
         </g>
       </svg>
     </div>
 
-    <!-- Step 2-5: Pearl-White & Pink 3D Gift Box -->
+    <!-- Step 2-5: Pearl-White & Dusty-Rose 3D Gift Box -->
     <div class="box-scene" id="boxScene">
       <div class="box-carrier" id="boxCarrier">
         <div class="box-float" id="boxFloat">
           <div class="box-cube" id="boxCube">
-            <!-- Front -->
             <div class="box-face face-front">
               <div class="face-inner-clip">
                 <div class="face-whisper-bg" data-fill-phrases></div>
@@ -1725,51 +1246,39 @@
               </div>
               <div class="face-emblem">♥</div>
             </div>
-
-            <!-- Back (PIN LOCK IS HERE — NO overflow:hidden so 3D click always works!) -->
             <div class="box-face face-back">
               <div class="face-inner-clip">
                 <div class="face-whisper-bg" data-fill-phrases></div>
                 <div class="ribbon-v"></div>
               </div>
-              <div class="lock-plate" id="lockPlate" role="button" tabindex="0" aria-label="Unlock PIN lock">
+              <div class="lock-plate" id="lockPlate" role="button" tabindex="0" aria-label="解开密码锁">
                 <div class="lock-shackle"></div>
                 <div class="lock-ring-halo"></div>
                 <div class="lock-dial-face"><span class="lock-heart-key">♥</span></div>
                 <div class="lock-digits-preview"><span>•</span><span>•</span><span>•</span><span>•</span></div>
-                <div class="lock-tap-label">tap to unlock</div>
+                <div class="lock-tap-label">点击解锁</div>
               </div>
             </div>
-
-            <!-- Right -->
             <div class="box-face face-right">
               <div class="face-inner-clip">
                 <div class="face-whisper-bg" data-fill-phrases></div>
                 <div class="ribbon-h"></div>
               </div>
             </div>
-
-            <!-- Left -->
             <div class="box-face face-left">
               <div class="face-inner-clip">
                 <div class="face-whisper-bg" data-fill-phrases></div>
                 <div class="ribbon-h"></div>
               </div>
             </div>
-
-            <!-- Bottom -->
             <div class="box-face face-bottom"></div>
-
-            <!-- Inner glow -->
             <div class="box-inner-glow"></div>
-
-            <!-- Hinged Top Lid -->
             <div class="lid-pivot">
               <div class="face-top">
                 <div class="face-whisper-bg" data-fill-phrases></div>
                 <div class="ribbon-v"></div>
                 <div class="ribbon-h"></div>
-                <div class="face-emblem" style="width:50px; height:50px; font-size:20px;">♥</div>
+                <div class="face-emblem" style="width:50px; height:50px; font-size:18px;">♥</div>
               </div>
               <div class="lid-underside"></div>
             </div>
@@ -1778,12 +1287,12 @@
       </div>
     </div>
 
-    <!-- Step 5: White & Pink PIN Entry Modal -->
+    <!-- Step 5: PIN Entry Modal -->
     <div class="pin-backdrop" id="pinBackdrop" aria-hidden="true">
       <div class="pin-card" id="pinCard">
-        <button class="pin-close" id="pinClose" aria-label="Close keypad">×</button>
-        <h2 class="pin-title">A Secret Code</h2>
-        <p class="pin-subtitle">Enter the 4-digit PIN to open my heart</p>
+        <button class="pin-close" id="pinClose" aria-label="关闭">×</button>
+        <h2 class="pin-title">输入密码</h2>
+        <p class="pin-subtitle">解开属于我们的故事</p>
         <div class="pin-dots" id="pinDots">
           <div class="pin-dot"></div><div class="pin-dot"></div>
           <div class="pin-dot"></div><div class="pin-dot"></div>
@@ -1798,27 +1307,25 @@
           <button class="pin-key" data-digit="7">7</button>
           <button class="pin-key" data-digit="8">8</button>
           <button class="pin-key" data-digit="9">9</button>
-          <button class="pin-key muted" data-action="clear">CLR</button>
+          <button class="pin-key muted" data-action="clear">清空</button>
           <button class="pin-key" data-digit="0">0</button>
           <button class="pin-key muted" data-action="back">⌫</button>
         </div>
         <div class="pin-hint-bar" id="pinHintBar">
-          <button class="pin-hint-toggle" id="pinHintToggle">Need a hint?</button>
+          <button class="pin-hint-toggle" id="pinHintToggle">需要提示？</button>
         </div>
       </div>
     </div>
 
-    <!-- Step 6-9: Pearl-White & Pink 3D Envelope -->
+    <!-- Step 6-9: Fixed 3D Envelope -->
     <div class="env-scene" id="envScene">
       <div class="env-carrier" id="envCarrier">
         <div class="env-float" id="envFloat">
           <div class="env-flipper" id="envFlipper">
-            <!-- Envelope Front -->
             <div class="env-face env-front">
-              <div class="env-front-label" id="envFrontLabel">For You</div>
-              <div class="env-front-sub">Tap to turn over ♥</div>
+              <div class="env-front-label">我们去约会吗</div>
+              <div class="env-front-sub">轻点翻面</div>
             </div>
-            <!-- Envelope Back -->
             <div class="env-face env-back">
               <div class="env-inner-wall"></div>
               <div class="pull-guide" id="pullGuide">
@@ -1826,12 +1333,12 @@
               </div>
               <div class="env-letter-mask">
                 <div class="mini-letter" id="miniLetter">
-                  <div class="mini-letter-heading" id="miniLetterHeading">Hey You,</div>
+                  <div class="mini-letter-date">13/11/2026</div>
+                  <div class="mini-letter-heading">可以把我们一起出去玩<br/>改成我们去约会吗</div>
                   <div class="mini-letter-lines">
-                    <i style="width:94%"></i><i style="width:82%"></i>
-                    <i style="width:90%"></i><i style="width:74%"></i>
+                    <i style="width:94%"></i><i style="width:82%"></i><i style="width:88%"></i>
                   </div>
-                  <div class="mini-letter-grip">▲ Drag Up</div>
+                  <div class="mini-letter-grip">▲ 向上拖动</div>
                 </div>
               </div>
               <div class="env-pocket">
@@ -1842,7 +1349,7 @@
               <div class="env-flap-wrap" id="envFlapWrap">
                 <div class="env-flap"></div>
               </div>
-              <button class="wax-seal" id="waxSeal" aria-label="Break wax seal and open envelope">
+              <button class="wax-seal" id="waxSeal" aria-label="打开信封">
                 <span class="wax-seal-heart">♥</span>
               </button>
             </div>
@@ -1851,41 +1358,38 @@
       </div>
     </div>
 
-    <!-- Step 10: Full-screen Scrollable Crush Confession Letter -->
+    <!-- Step 10: Full-Screen Scrollable Letter (EXACT PDF WORDS ONLY!) -->
     <div class="read-progress" id="readProgress"></div>
     <div class="letter-overlay" id="letterOverlay">
       <div class="letter-sheet">
         <article class="letter-frame">
-          <div class="letter-date" id="letterDate"></div>
-          <h1 class="letter-salutation" id="letterSalutation"></h1>
+          <h1 class="letter-title" id="letterTitle"></h1>
+          <div class="letter-entry-date" id="letterDate1"></div>
+          <p class="letter-quote" id="letterQuote"></p>
+          <div class="letter-entry-date" id="letterDate2"></div>
           <div class="letter-body" id="letterBody"></div>
-          <div class="letter-closing">
-            <div class="label" id="letterClosingLabel"></div>
-            <div class="signoff" id="letterSignoff"></div>
-            <div class="letter-stamp">♥</div>
-          </div>
+          <div class="letter-stamp">♥</div>
           <div class="tear-cta-wrap">
-            <div class="tear-cta-note">And if you want to let this paper go…</div>
-            <button class="tear-cta-btn" id="enterTearBtn">Tear the Paper</button>
+            <button class="tear-cta-btn" id="enterTearBtn">撕开信纸</button>
           </div>
         </article>
       </div>
     </div>
     <div class="scroll-cue" id="scrollCue">
-      <span>Scroll down to read</span>
+      <span>向下滑动阅读</span>
       <svg viewBox="0 0 24 24"><path d="M12 5v14"></path><path d="M6 13l6 6 6-6"></path></svg>
     </div>
 
     <!-- Step 11: Real Paper Tearing Canvas -->
     <div class="tear-stage" id="tearStage">
       <canvas id="tearCanvas"></canvas>
-      <div class="tear-hint-pill" id="tearHintPill">Drag across any edge to tear the paper</div>
+      <div class="tear-hint-pill" id="tearHintPill">从边缘划过即可撕开信纸</div>
       <div class="tear-toolbar" id="tearToolbar">
-        <button class="tb-btn active" id="modeTearBtn">Tear</button>
-        <button class="tb-btn" id="modeMoveBtn">Move</button>
+        <button class="tb-btn active" id="modeTearBtn">撕纸</button>
+        <button class="tb-btn" id="modeMoveBtn">移动</button>
         <div class="tb-sep"></div>
-        <button class="tb-btn" id="resetPaperBtn">Restore</button>
-        <button class="tb-btn" id="backToReadBtn">Read</button>
+        <button class="tb-btn" id="resetPaperBtn">还原</button>
+        <button class="tb-btn" id="backToReadBtn">阅读</button>
       </div>
     </div>
 
@@ -1898,133 +1402,91 @@
 
   <script>
     /* =========================================================================
-       CUSTOMIZE YOUR CONFESSION HERE (Edit directly on GitHub — zero installs!)
+       信件内容（完全取自 PDF 原文）与密码配置
        ========================================================================= */
     const CONFIG = {
-      // 4-digit secret PIN
       pin: "0518",
-      // Optional gentle hint inside the keypad
-      pinHint: "A special date in May (0518)",
-      envelopeTitle: "For You",
-      date: "December 25, 2026",
-      salutation: "Hey You,",
+      pinHint: "五月里的特别日子",
+      title: "可以把我们一起出去玩改成我们去约会吗",
+      date1: "13/11/2026",
+      quote: "“…可是有时候作文的开头到底该怎么写 才能写得好呢”",
+      date2: "23/11/2026",
       paragraphs: [
-        "I have been trying to find the right way to tell you this for a while now. Every time I start typing a normal message, it feels way too small for how I actually feel, so I made this little secret for you instead.",
-        "I hope you smiled a little when the rose opened up. I wanted to give you something soft, thoughtful, and just yours—something you had to turn around in your hands, unlock, and pull out of an envelope slowly.",
-        "The truth is, somewhere between all our conversations, the random jokes, and the little moments when you didn't even notice me looking—you quietly became my favorite person to talk to. Whenever my phone lights up and it's you, my whole day gets instantly lighter.",
-        "HIGHLIGHT:I really like you — more than just as a friend.",
-        "I don't know exactly how you feel, and I never want to put pressure on you. I just didn't want to keep pretending my heart wasn't racing every time you laughed or said my name. You deserve to know that someone genuinely thinks you're wonderful.",
-        "Whether you want to talk to me about this later, smile shyly and pretend we're reading it for the first time, or take all the time you need—I'm really glad you're in my life, and I'm glad I finally worked up the courage to tell you.",
-        "No matter what your answer is, thank you for opening this letter and reading all the way to the bottom. And if you feel like it, you can even tear this paper apart below—just like a real note passed secretly across a desk."
-      ],
-      closingLabel: "With a very full heart,",
-      signoff: "Your admirer ♥"
+        "我故意把照片发在小号，那时我渴望你会看见但又害怕你会看见。那个凌晨你只留下了个赞。殊不知那个却成了故事的开头。那时的我也鼓起勇气但用了个很客套的开场，可你对我爱答不理，直至下班。故事也如愿地开场。",
+        "或许T的alt只为让视觉障碍人士体会无差别的体验却误打误撞地连接了我们。在alt里我们也看见彼此不为人知的一面，偶尔还会互相回复。",
+        "后来你选择了archive后再unarchive，那时我会期待你的T，时不时都点进你主页。其实我T很多东西是故意写给你看的。我也有想过无数种方式去靠近你，直到毕业那天，因为我知道若不迈进那一步，我们真的会错过彼此。",
+        "感谢你那时也给了机会让我们也慢慢地理解了彼此的故事。我心疼你的过去，我没能参与你的过去，但我想参与的现在和未来。",
+        "还记得那时我说你是太阳我是地球。我会围着你转。若你消失了，对于宇宙而言，这不过是少了一颗恒星。对于地球而言，却是整个世界失去了光。",
+        "我希望你会给我个机会让我们去一起书写属于我们爱的故事。"
+      ]
     };
 
-    const LOVE_WHISPERS = [
-      "I like you", "just for you", "my favorite person", "always you",
-      "you make me smile", "thinking of you", "with love", "open me ♥",
-      "only you", "sweetest heart", "all my heart", "crush on you"
+    const BOX_WHISPERS = [
+      "故事的开头", "我们去约会吗", "你是太阳我是地球", "我会围着你转",
+      "故意写给你看的", "想参与的现在和未来", "属于我们爱的故事", "我们真的会错过彼此"
     ];
 
     /* =========================================================================
-       SOUND ENGINE (Pure Web Audio API — zero external files)
+       声音引擎（纯 Web Audio API）
        ========================================================================= */
     class SoundEngine {
       constructor() {
-        this.ctx = null;
-        this.muted = false;
-        this.noiseBuffer = null;
-        this.tearGain = null;
-        this.tearFilter = null;
-        this.tearSrc = null;
-        this.isTearingAudio = false;
+        this.ctx = null; this.muted = false; this.noiseBuffer = null;
+        this.tearGain = null; this.tearFilter = null; this.tearSrc = null; this.isTearingAudio = false;
       }
       unlock() {
         if (!this.ctx) {
           const AC = window.AudioContext || window.webkitAudioContext;
           if (!AC) return;
           this.ctx = new AC();
-          const len = this.ctx.sampleRate * 2;
-          const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
-          const data = buf.getChannelData(0);
+          const len = this.ctx.sampleRate * 2, buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate), data = buf.getChannelData(0);
           let b0 = 0, b1 = 0, b2 = 0;
           for (let i = 0; i < len; i++) {
             const w = Math.random() * 2 - 1;
-            b0 = 0.997 * b0 + w * 0.029;
-            b1 = 0.985 * b1 + w * 0.032;
-            b2 = 0.950 * b2 + w * 0.048;
+            b0 = 0.997 * b0 + w * 0.029; b1 = 0.985 * b1 + w * 0.032; b2 = 0.950 * b2 + w * 0.048;
             data[i] = (b0 + b1 + b2 + w * 0.42) * 0.65;
           }
           this.noiseBuffer = buf;
         }
         if (this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
       }
-      toggleMute() {
-        this.muted = !this.muted;
-        if (this.muted) this.stopTear();
-        return this.muted;
-      }
-      tone(freq, dur = 0.25, type = "sine", vol = 0.05, delay = 0) {
+      toggleMute() { this.muted = !this.muted; if (this.muted) this.stopTear(); return this.muted; }
+      tone(freq, dur = 0.25, type = "sine", vol = 0.045, delay = 0) {
         if (this.muted || !this.ctx) return;
-        const now = this.ctx.currentTime + delay;
-        const osc = this.ctx.createOscillator();
-        const g = this.ctx.createGain();
+        const now = this.ctx.currentTime + delay, osc = this.ctx.createOscillator(), g = this.ctx.createGain();
         osc.type = type; osc.frequency.setValueAtTime(freq, now);
-        g.gain.setValueAtTime(0.0001, now);
-        g.gain.exponentialRampToValueAtTime(vol, now + 0.015);
-        g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-        osc.connect(g); g.connect(this.ctx.destination);
-        osc.start(now); osc.stop(now + dur + 0.02);
+        g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(vol, now + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(g); g.connect(this.ctx.destination); osc.start(now); osc.stop(now + dur + 0.02);
       }
       playClick() { this.unlock(); this.tone(920, 0.045, "triangle", 0.04); this.tone(360, 0.05, "sine", 0.03); }
-      playFoundChime() { this.unlock(); this.tone(659.25, 0.65, "sine", 0.045, 0); this.tone(987.77, 0.9, "sine", 0.035, 0.09); }
-      playError() { this.unlock(); this.tone(185, 0.2, "triangle", 0.065, 0); this.tone(152, 0.25, "triangle", 0.055, 0.11); }
+      playFoundChime() { this.unlock(); this.tone(659.25, 0.65, "sine", 0.04, 0); this.tone(987.77, 0.9, "sine", 0.03, 0.09); }
+      playError() { this.unlock(); this.tone(185, 0.2, "triangle", 0.06, 0); this.tone(152, 0.25, "triangle", 0.05, 0.11); }
       playUnlock() {
         this.unlock();
-        this.tone(523.25, 0.45, "sine", 0.05, 0);
-        this.tone(659.25, 0.55, "sine", 0.05, 0.08);
-        this.tone(783.99, 0.7, "sine", 0.048, 0.17);
-        this.tone(1046.5, 1.0, "sine", 0.042, 0.26);
+        this.tone(523.25, 0.45, "sine", 0.045, 0); this.tone(659.25, 0.55, "sine", 0.045, 0.08);
+        this.tone(783.99, 0.7, "sine", 0.045, 0.17); this.tone(1046.5, 1.0, "sine", 0.04, 0.26);
       }
       playWhoosh() {
         if (this.muted || !this.ctx || !this.noiseBuffer) return;
-        const now = this.ctx.currentTime;
-        const src = this.ctx.createBufferSource(); src.buffer = this.noiseBuffer;
-        const f = this.ctx.createBiquadFilter();
-        f.type = "bandpass"; f.frequency.setValueAtTime(240, now);
-        f.frequency.exponentialRampToValueAtTime(780, now + 0.36);
-        f.frequency.exponentialRampToValueAtTime(200, now + 0.82); f.Q.value = 1.6;
-        const g = this.ctx.createGain();
-        g.gain.setValueAtTime(0.0001, now);
-        g.gain.exponentialRampToValueAtTime(0.045, now + 0.22);
-        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.86);
-        src.connect(f); f.connect(g); g.connect(this.ctx.destination);
-        src.start(now); src.stop(now + 0.9);
+        const now = this.ctx.currentTime, src = this.ctx.createBufferSource(); src.buffer = this.noiseBuffer;
+        const f = this.ctx.createBiquadFilter(); f.type = "bandpass";
+        f.frequency.setValueAtTime(240, now); f.frequency.exponentialRampToValueAtTime(760, now + 0.36); f.frequency.exponentialRampToValueAtTime(200, now + 0.82); f.Q.value = 1.6;
+        const g = this.ctx.createGain(); g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(0.04, now + 0.22); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.86);
+        src.connect(f); f.connect(g); g.connect(this.ctx.destination); src.start(now); src.stop(now + 0.9);
       }
       playWaxCrack() {
-        this.unlock();
-        if (this.muted || !this.ctx || !this.noiseBuffer) return;
-        const now = this.ctx.currentTime;
-        const src = this.ctx.createBufferSource(); src.buffer = this.noiseBuffer;
+        this.unlock(); if (this.muted || !this.ctx || !this.noiseBuffer) return;
+        const now = this.ctx.currentTime, src = this.ctx.createBufferSource(); src.buffer = this.noiseBuffer;
         const hp = this.ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 1500;
-        const g = this.ctx.createGain();
-        g.gain.setValueAtTime(0.14, now);
-        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.12);
-        src.connect(hp); hp.connect(g); g.connect(this.ctx.destination);
-        src.start(now); src.stop(now + 0.14);
+        const g = this.ctx.createGain(); g.gain.setValueAtTime(0.14, now); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.12);
+        src.connect(hp); hp.connect(g); g.connect(this.ctx.destination); src.start(now); src.stop(now + 0.14);
       }
       playPaperSlide() {
         if (this.muted || !this.ctx || !this.noiseBuffer) return;
-        const now = this.ctx.currentTime;
-        const src = this.ctx.createBufferSource(); src.buffer = this.noiseBuffer;
+        const now = this.ctx.currentTime, src = this.ctx.createBufferSource(); src.buffer = this.noiseBuffer;
         const bp = this.ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.setValueAtTime(1150, now); bp.Q.value = 1.2;
-        const g = this.ctx.createGain();
-        g.gain.setValueAtTime(0.0001, now);
-        g.gain.linearRampToValueAtTime(0.045, now + 0.04);
-        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
-        src.connect(bp); bp.connect(g); g.connect(this.ctx.destination);
-        src.start(now); src.stop(now + 0.26);
+        const g = this.ctx.createGain(); g.gain.setValueAtTime(0.0001, now); g.gain.linearRampToValueAtTime(0.045, now + 0.04); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+        src.connect(bp); bp.connect(g); g.connect(this.ctx.destination); src.start(now); src.stop(now + 0.26);
       }
       updateTear(speed) {
         if (this.muted || !this.ctx || !this.noiseBuffer) return;
@@ -2032,29 +1494,20 @@
           const src = this.ctx.createBufferSource(); src.buffer = this.noiseBuffer; src.loop = true;
           const f = this.ctx.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 1800; f.Q.value = 1.9;
           const g = this.ctx.createGain(); g.gain.value = 0.0001;
-          src.connect(f); f.connect(g); g.connect(this.ctx.destination);
-          src.start();
+          src.connect(f); f.connect(g); g.connect(this.ctx.destination); src.start();
           this.tearSrc = src; this.tearFilter = f; this.tearGain = g; this.isTearingAudio = true;
         }
-        const now = this.ctx.currentTime;
-        const norm = Math.min(1, Math.max(0, speed / 640));
-        const target = speed > 18 ? 0.025 + norm * 0.145 : 0.0001;
+        const now = this.ctx.currentTime, norm = Math.min(1, Math.max(0, speed / 640));
         this.tearFilter.frequency.setTargetAtTime(1350 + norm * 2400 + (Math.random() - 0.5) * 600, now, 0.025);
         this.tearFilter.Q.setTargetAtTime(1.6 + norm * 1.4, now, 0.04);
-        this.tearGain.gain.setTargetAtTime(target, now, 0.02);
+        this.tearGain.gain.setTargetAtTime(speed > 18 ? 0.025 + norm * 0.145 : 0.0001, now, 0.02);
       }
       playRipSnap() {
-        this.unlock();
-        if (this.muted || !this.ctx || !this.noiseBuffer) return;
-        const now = this.ctx.currentTime;
-        const src = this.ctx.createBufferSource(); src.buffer = this.noiseBuffer;
-        const bp = this.ctx.createBiquadFilter(); bp.type = "bandpass";
-        bp.frequency.setValueAtTime(2800, now); bp.frequency.exponentialRampToValueAtTime(1100, now + 0.14); bp.Q.value = 1.4;
-        const g = this.ctx.createGain();
-        g.gain.setValueAtTime(0.18, now);
-        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
-        src.connect(bp); bp.connect(g); g.connect(this.ctx.destination);
-        src.start(now); src.stop(now + 0.18);
+        this.unlock(); if (this.muted || !this.ctx || !this.noiseBuffer) return;
+        const now = this.ctx.currentTime, src = this.ctx.createBufferSource(); src.buffer = this.noiseBuffer;
+        const bp = this.ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.setValueAtTime(2800, now); bp.frequency.exponentialRampToValueAtTime(1100, now + 0.14); bp.Q.value = 1.4;
+        const g = this.ctx.createGain(); g.gain.setValueAtTime(0.18, now); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+        src.connect(bp); bp.connect(g); g.connect(this.ctx.destination); src.start(now); src.stop(now + 0.18);
       }
       stopTear() {
         if (this.isTearingAudio && this.tearGain && this.tearSrc) {
@@ -2070,153 +1523,102 @@
     const sound = new SoundEngine();
 
     /* =========================================================================
-       POPULATE COPY & WHISPERS
+       填充 PDF 原文
        ========================================================================= */
-    document.getElementById("envFrontLabel").textContent = CONFIG.envelopeTitle;
-    document.getElementById("miniLetterHeading").textContent = CONFIG.salutation;
-    document.getElementById("letterDate").textContent = CONFIG.date;
-    document.getElementById("letterSalutation").textContent = CONFIG.salutation;
-    document.getElementById("letterClosingLabel").textContent = CONFIG.closingLabel;
-    document.getElementById("letterSignoff").textContent = CONFIG.signoff;
+    document.getElementById("letterTitle").textContent = CONFIG.title;
+    document.getElementById("letterDate1").textContent = CONFIG.date1;
+    document.getElementById("letterQuote").textContent = CONFIG.quote;
+    document.getElementById("letterDate2").textContent = CONFIG.date2;
+
+    const letterBodyEl = document.getElementById("letterBody");
+    CONFIG.paragraphs.forEach((txt) => {
+      const p = document.createElement("p");
+      p.textContent = txt;
+      letterBodyEl.appendChild(p);
+    });
 
     document.querySelectorAll("[data-fill-phrases]").forEach((el, idx) => {
       const frag = document.createDocumentFragment();
-      for (let i = 0; i < 18; i++) {
+      for (let i = 0; i < 14; i++) {
         const sp = document.createElement("span");
-        sp.textContent = LOVE_WHISPERS[(i * 3 + idx * 4) % LOVE_WHISPERS.length];
+        sp.textContent = BOX_WHISPERS[(i * 3 + idx * 2) % BOX_WHISPERS.length];
         frag.appendChild(sp);
       }
       el.appendChild(frag);
     });
 
-    const letterBodyEl = document.getElementById("letterBody");
-    CONFIG.paragraphs.forEach((raw, idx) => {
-      const p = document.createElement("p");
-      if (raw.startsWith("HIGHLIGHT:")) {
-        p.classList.add("confession-highlight");
-        p.textContent = raw.replace("HIGHLIGHT:", "");
-      } else {
-        p.textContent = raw;
-        if (idx === 0) p.classList.add("dropcap", "no-indent");
-      }
-      letterBodyEl.appendChild(p);
-    });
-
     /* =========================================================================
-       SOFT FLOATING PINK PETALS & PEARL SPARKLES CANVAS
+       飘落低饱和花瓣背景
        ========================================================================= */
-    const petalCanvas = document.getElementById("petalCanvas");
-    const pctx = petalCanvas.getContext("2d");
-    let floatingPetals = [];
-    let heartBursts = [];
+    const petalCanvas = document.getElementById("petalCanvas"), pctx = petalCanvas.getContext("2d");
     const TAU = Math.PI * 2;
     const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
     const easeOutCubic = (t) => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+    let floatingPetals = [], heartBursts = [];
 
     function resizePetalCanvas() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      petalCanvas.width = window.innerWidth * dpr;
-      petalCanvas.height = window.innerHeight * dpr;
+      petalCanvas.width = window.innerWidth * dpr; petalCanvas.height = window.innerHeight * dpr;
       pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
-
     function initFloatingPetals() {
       resizePetalCanvas();
-      floatingPetals = Array.from({ length: 24 }, () => ({
-        x: Math.random() * window.innerWidth,
-        y: Math.random() * window.innerHeight,
-        size: 6 + Math.random() * 9,
-        vx: -0.2 + Math.random() * 0.4,
-        vy: 0.25 + Math.random() * 0.45,
-        rot: Math.random() * TAU,
-        vrot: (Math.random() - 0.5) * 0.015,
-        swayPhase: Math.random() * TAU,
-        alpha: 0.22 + Math.random() * 0.34,
-        hue: Math.random() > 0.45 ? "#f7a4c2" : "#ffffff"
+      floatingPetals = Array.from({ length: 20 }, () => ({
+        x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight,
+        size: 5 + Math.random() * 8, vx: -0.18 + Math.random() * 0.36, vy: 0.22 + Math.random() * 0.4,
+        rot: Math.random() * TAU, vrot: (Math.random() - 0.5) * 0.012, swayPhase: Math.random() * TAU,
+        alpha: 0.2 + Math.random() * 0.26, hue: Math.random() > 0.45 ? "#d2b2bc" : "#ffffff"
       }));
     }
-
-    function spawnHeartBurst(cx, cy, count = 16, speed = 3.2) {
+    function spawnHeartBurst(cx, cy, count = 12, speed = 2.8) {
       for (let i = 0; i < count; i++) {
-        const ang = (TAU * i) / count + (Math.random() - 0.5) * 0.45;
-        const sp = speed * (0.45 + Math.random() * 0.85);
+        const ang = (TAU * i) / count + (Math.random() - 0.5) * 0.45, sp = speed * (0.45 + Math.random() * 0.85);
         heartBursts.push({
-          x: cx, y: cy,
-          vx: Math.cos(ang) * sp,
-          vy: Math.sin(ang) * sp - 0.6,
-          size: 8 + Math.random() * 11,
-          life: 1,
-          decay: 0.014 + Math.random() * 0.016,
-          rot: (Math.random() - 0.5) * 0.5,
-          color: Math.random() > 0.3 ? "#e05688" : "#ff9ec2"
+          x: cx, y: cy, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 0.5,
+          size: 8 + Math.random() * 10, life: 1, decay: 0.014 + Math.random() * 0.016,
+          color: Math.random() > 0.35 ? "#a86c7c" : "#cfacb6"
         });
       }
     }
-
     function drawMiniHeart(ctx, x, y, size) {
       const s = size * 0.5;
       ctx.beginPath();
       ctx.moveTo(x, y + s * 0.65);
       ctx.bezierCurveTo(x - s * 1.4, y - s * 0.2, x - s * 0.8, y - s * 1.25, x, y - s * 0.35);
       ctx.bezierCurveTo(x + s * 0.8, y - s * 1.25, x + s * 1.4, y - s * 0.2, x, y + s * 0.65);
-      ctx.closePath();
-      ctx.fill();
+      ctx.closePath(); ctx.fill();
     }
-
     function renderAmbient(nowMs) {
-      const t = nowMs * 0.001;
-      const w = window.innerWidth, h = window.innerHeight;
+      const t = nowMs * 0.001, w = window.innerWidth, h = window.innerHeight;
       pctx.clearRect(0, 0, w, h);
-
       if (stage !== "letter-read") {
         for (const p of floatingPetals) {
-          p.x += p.vx + Math.sin(t * 0.9 + p.swayPhase) * 0.35;
-          p.y += p.vy;
-          p.rot += p.vrot;
+          p.x += p.vx + Math.sin(t * 0.85 + p.swayPhase) * 0.32; p.y += p.vy; p.rot += p.vrot;
           if (p.y > h + 24) { p.y = -24; p.x = Math.random() * w; }
-          if (p.x > w + 24) p.x = -24;
-          if (p.x < -24) p.x = w + 24;
-
-          pctx.save();
-          pctx.translate(p.x, p.y);
-          pctx.rotate(p.rot);
-          pctx.globalAlpha = p.alpha;
-          pctx.fillStyle = p.hue;
-          pctx.beginPath();
-          pctx.ellipse(0, 0, p.size, p.size * 0.58, 0, 0, TAU);
-          pctx.fill();
-          pctx.restore();
+          if (p.x > w + 24) p.x = -24; if (p.x < -24) p.x = w + 24;
+          pctx.save(); pctx.translate(p.x, p.y); pctx.rotate(p.rot);
+          pctx.globalAlpha = p.alpha; pctx.fillStyle = p.hue;
+          pctx.beginPath(); pctx.ellipse(0, 0, p.size, p.size * 0.56, 0, 0, TAU); pctx.fill(); pctx.restore();
         }
       }
-
       for (let i = heartBursts.length - 1; i >= 0; i--) {
         const b = heartBursts[i];
-        b.x += b.vx; b.y += b.vy; b.vx *= 0.96; b.vy *= 0.96; b.vy += 0.03;
-        b.life -= b.decay;
+        b.x += b.vx; b.y += b.vy; b.vx *= 0.96; b.vy *= 0.96; b.vy += 0.03; b.life -= b.decay;
         if (b.life <= 0) { heartBursts.splice(i, 1); continue; }
-        pctx.save();
-        pctx.globalAlpha = b.life;
-        pctx.fillStyle = b.color;
-        drawMiniHeart(pctx, b.x, b.y, b.size * (0.55 + 0.55 * b.life));
-        pctx.restore();
+        pctx.save(); pctx.globalAlpha = b.life; pctx.fillStyle = b.color;
+        drawMiniHeart(pctx, b.x, b.y, b.size * (0.55 + 0.55 * b.life)); pctx.restore();
       }
-
       requestAnimationFrame(renderAmbient);
     }
-
-    initFloatingPetals();
-    requestAnimationFrame(renderAmbient);
-    window.addEventListener("resize", () => {
-      resizePetalCanvas();
-      if (stage === "paper-tear") initTearCanvasSize();
-    });
+    initFloatingPetals(); requestAnimationFrame(renderAmbient);
+    window.addEventListener("resize", () => { resizePetalCanvas(); if (stage === "paper-tear") initTearCanvasSize(); });
 
     /* =========================================================================
-       DOM REFS & STAGE STATE
+       DOM 引用与流程状态机
        ========================================================================= */
     const centerAura = document.getElementById("centerAura");
     const openingTitle = document.getElementById("openingTitle");
-    const roseLayer = document.getElementById("roseLayer");
+    const bouquetLayer = document.getElementById("bouquetLayer");
     const boxScene = document.getElementById("boxScene");
     const boxCarrier = document.getElementById("boxCarrier");
     const boxFloat = document.getElementById("boxFloat");
@@ -2248,8 +1650,7 @@
     const soundBtn = document.getElementById("soundBtn");
     const replayBtn = document.getElementById("replayBtn");
 
-    let stage = "rose";
-    let timers = [];
+    let stage = "rose", timers = [];
     const later = (fn, ms) => { const id = setTimeout(fn, ms); timers.push(id); return id; };
     const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
 
@@ -2268,87 +1669,68 @@
     function hidePrompt() { promptPill.classList.remove("visible"); }
 
     soundBtn.addEventListener("click", () => {
-      sound.unlock();
-      const muted = sound.toggleMute();
+      sound.unlock(); const muted = sound.toggleMute();
       document.getElementById("soundIconOn").style.display = muted ? "none" : "block";
       document.getElementById("soundIconOff").style.display = muted ? "block" : "none";
     });
-    replayBtn.addEventListener("click", () => {
-      sound.unlock();
-      sound.playClick();
-      resetExperience();
-    });
+    replayBtn.addEventListener("click", () => { sound.unlock(); sound.playClick(); resetExperience(); });
     document.body.addEventListener("pointerdown", () => sound.unlock(), { once: true });
 
     /* =========================================================================
-       STEP 1 & 2: ROSE GROWS FROM VASE -> BOX FLOATS UP 360°
+       步骤 1 & 2: 花束绽放 -> 盒子 360° 浮起
        ========================================================================= */
     let boxYaw = 0, boxPitch = -14, velYaw = 0, velPitch = 0;
-    let boxDragging = false, boxPointerDown = false;
-    let downX = 0, downY = 0, lastPX = 0, lastPY = 0, movedDist = 0;
-    let lockFoundOnce = false, boxUnlocked = false, boxAnimId = null;
-    let lastPinOpenMs = 0;
+    let boxDragging = false, boxPointerDown = false, lastPX = 0, lastPY = 0, movedDist = 0;
+    let lockFoundOnce = false, boxUnlocked = false, boxAnimId = null, lastPinOpenMs = 0;
 
     function applyBoxTransform() {
       boxCube.style.transform = `rotateX(${boxPitch.toFixed(2)}deg) rotateY(${boxYaw.toFixed(2)}deg)`;
     }
 
-    function startRoseSequence() {
+    function startBouquetSequence() {
       stage = "rose";
       centerAura.classList.remove("visible", "radiant");
-      roseLayer.classList.remove("receded", "hidden", "blooming", "mounted");
+      bouquetLayer.classList.remove("receded", "hidden", "blooming", "mounted");
       openingTitle.classList.remove("visible");
       hidePrompt();
 
       requestAnimationFrame(() => {
-        roseLayer.classList.add("mounted");
+        bouquetLayer.classList.add("mounted");
         later(() => {
-          roseLayer.classList.add("blooming");
+          bouquetLayer.classList.add("blooming");
           openingTitle.classList.add("visible");
         }, 260);
       });
 
-      later(() => {
-        if (stage !== "rose") return;
-        startBoxEntrance();
-      }, 4500);
+      later(() => { if (stage === "rose") startBoxEntrance(); }, 4600);
     }
 
     function startBoxEntrance() {
       stage = "box-enter";
       openingTitle.classList.remove("visible");
-      roseLayer.classList.add("receded");
+      bouquetLayer.classList.add("receded");
       centerAura.classList.add("visible");
-      boxScene.classList.remove("receded");
-      boxScene.classList.add("active");
+      boxScene.classList.remove("receded"); boxScene.classList.add("active");
       boxCube.classList.remove("lid-open");
       lockPlate.classList.remove("found", "unlocked");
       boxFloat.classList.add("paused");
       boxCarrier.classList.remove("sink-away");
       sound.playWhoosh();
 
-      const startTime = performance.now(), dur = 2150;
-      const startY = Math.max(380, window.innerHeight * 0.62);
-
+      const startTime = performance.now(), dur = 2150, startY = Math.max(380, window.innerHeight * 0.62);
       function tick(now) {
         if (stage !== "box-enter") return;
-        const t = Math.min(1, (now - startTime) / dur);
-        const e = easeOutCubic(t);
+        const t = Math.min(1, (now - startTime) / dur), e = easeOutCubic(t);
         boxCarrier.style.opacity = Math.min(1, t * 2.2).toFixed(3);
         boxCarrier.style.transform = `translateY(${(startY * (1 - e)).toFixed(1)}px) scale(${(0.44 + 0.56 * e).toFixed(3)})`;
-        boxYaw = 360 * e;
-        boxPitch = -22 * Math.sin(t * Math.PI) - 16 * e;
+        boxYaw = 360 * e; boxPitch = -22 * Math.sin(t * Math.PI) - 16 * e;
         applyBoxTransform();
-
         if (t < 1) requestAnimationFrame(tick);
         else {
-          boxCarrier.style.transform = "";
-          boxCarrier.style.opacity = "1";
+          boxCarrier.style.transform = ""; boxCarrier.style.opacity = "1";
           boxFloat.classList.remove("paused");
-          boxYaw = 18; boxPitch = -14; velYaw = 0; velPitch = 0;
-          applyBoxTransform();
-          stage = "box-search";
-          showPrompt("Drag around the box to find the lock", "orbit");
+          boxYaw = 18; boxPitch = -14; velYaw = 0; velPitch = 0; applyBoxTransform();
+          stage = "box-search"; showPrompt("拖动盒子寻找密码锁", "orbit");
           startBoxPhysicsLoop();
         }
       }
@@ -2356,8 +1738,7 @@
     }
 
     function getLockAlignment() {
-      const ry = (boxYaw * Math.PI) / 180;
-      const rx = (boxPitch * Math.PI) / 180;
+      const ry = (boxYaw * Math.PI) / 180, rx = (boxPitch * Math.PI) / 180;
       return -Math.cos(rx) * Math.cos(ry);
     }
 
@@ -2366,8 +1747,7 @@
       function loop() {
         if (stage !== "box-search" && stage !== "lock-found") { boxAnimId = null; return; }
         if (!boxDragging) {
-          boxYaw += velYaw; boxPitch += velPitch;
-          velYaw *= 0.92; velPitch *= 0.92;
+          boxYaw += velYaw; boxPitch += velPitch; velYaw *= 0.92; velPitch *= 0.92;
           if (boxPitch > 34) { boxPitch = 34; velPitch *= -0.3; }
           if (boxPitch < -36) { boxPitch = -36; velPitch *= -0.3; }
           applyBoxTransform();
@@ -2376,19 +1756,16 @@
         if (!boxUnlocked) {
           if (align > 0.68) {
             if (!lockFoundOnce) {
-              lockFoundOnce = true;
-              sound.playFoundChime();
-              spawnHeartBurst(window.innerWidth / 2, window.innerHeight * 0.48, 12, 2.8);
+              lockFoundOnce = true; sound.playFoundChime();
+              spawnHeartBurst(window.innerWidth / 2, window.innerHeight * 0.48, 12, 2.6);
             }
             if (stage !== "lock-found") {
-              stage = "lock-found";
-              lockPlate.classList.add("found");
-              showPrompt("You found it — tap the lock ♥", "tap", true);
+              stage = "lock-found"; lockPlate.classList.add("found");
+              showPrompt("找到了，轻点解锁", "tap", true);
             }
           } else if (stage === "lock-found") {
-            stage = "box-search";
-            lockPlate.classList.remove("found");
-            showPrompt("Drag around the box to find the lock", "orbit");
+            stage = "box-search"; lockPlate.classList.remove("found");
+            showPrompt("拖动盒子寻找密码锁", "orbit");
           }
         }
         boxAnimId = requestAnimationFrame(loop);
@@ -2396,127 +1773,64 @@
       boxAnimId = requestAnimationFrame(loop);
     }
 
-    /* Rock-solid drag vs tap handling so clicking the lock ALWAYS works! */
     boxCarrier.addEventListener("pointerdown", (e) => {
       if (stage !== "box-search" && stage !== "lock-found") return;
-      boxPointerDown = true;
-      boxDragging = false;
-      downX = lastPX = e.clientX;
-      downY = lastPY = e.clientY;
-      movedDist = 0;
-      velYaw = 0; velPitch = 0;
-
-      // Only start dragging immediately if NOT pressing directly on the found lock
-      if (!(stage === "lock-found" && e.target.closest("#lockPlate"))) {
-        boxCarrier.classList.add("grabbing");
-      }
+      boxPointerDown = true; boxDragging = false;
+      lastPX = e.clientX; lastPY = e.clientY; movedDist = 0; velYaw = 0; velPitch = 0;
+      if (!(stage === "lock-found" && e.target.closest("#lockPlate"))) boxCarrier.classList.add("grabbing");
     });
-
     window.addEventListener("pointermove", (e) => {
       if (!boxPointerDown || (stage !== "box-search" && stage !== "lock-found")) return;
-      const dx = e.clientX - lastPX;
-      const dy = e.clientY - lastPY;
-      movedDist += Math.hypot(dx, dy);
-      lastPX = e.clientX;
-      lastPY = e.clientY;
-
+      const dx = e.clientX - lastPX, dy = e.clientY - lastPY;
+      movedDist += Math.hypot(dx, dy); lastPX = e.clientX; lastPY = e.clientY;
       if (movedDist > 8) {
-        boxDragging = true;
-        boxCarrier.classList.add("grabbing");
-        velYaw = dx * 0.62;
-        velPitch = -dy * 0.48;
-        boxYaw += velYaw;
-        boxPitch = clamp(boxPitch + velPitch, -36, 34);
-        applyBoxTransform();
+        boxDragging = true; boxCarrier.classList.add("grabbing");
+        velYaw = dx * 0.62; velPitch = -dy * 0.48;
+        boxYaw += velYaw; boxPitch = clamp(boxPitch + velPitch, -36, 34); applyBoxTransform();
       }
     });
-
     window.addEventListener("pointerup", (e) => {
       if (!boxPointerDown) return;
-      boxPointerDown = false;
-      const wasTap = movedDist < 12;
-      boxDragging = false;
-      boxCarrier.classList.remove("grabbing");
-
-      // Reliable tap detection anywhere on the lock OR box front when lock is facing you!
+      boxPointerDown = false; const wasTap = movedDist < 12;
+      boxDragging = false; boxCarrier.classList.remove("grabbing");
       if (wasTap && (stage === "lock-found" || getLockAlignment() > 0.65) && !boxUnlocked) {
         const rect = boxCarrier.getBoundingClientRect();
-        const insideBox = e.clientX >= rect.left - 16 && e.clientX <= rect.right + 16 &&
-                          e.clientY >= rect.top - 16 && e.clientY <= rect.bottom + 16;
-        if (insideBox || e.target.closest("#lockPlate")) {
-          openPinModal();
-        }
+        const inside = e.clientX >= rect.left - 16 && e.clientX <= rect.right + 16 &&
+                       e.clientY >= rect.top - 16 && e.clientY <= rect.bottom + 16;
+        if (inside || e.target.closest("#lockPlate")) openPinModal();
       }
     });
-
-    window.addEventListener("pointercancel", () => {
-      boxPointerDown = false;
-      boxDragging = false;
-      boxCarrier.classList.remove("grabbing");
-    });
-
-    /* Direct click/keyboard handlers on lockPlate too (debounced with openPinModal) */
-    lockPlate.addEventListener("click", (e) => {
-      e.stopPropagation();
-      if (!boxUnlocked && (stage === "lock-found" || getLockAlignment() > 0.5)) {
-        openPinModal();
-      }
-    });
-    lockPlate.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        openPinModal();
-      }
-    });
+    window.addEventListener("pointercancel", () => { boxPointerDown = false; boxDragging = false; boxCarrier.classList.remove("grabbing"); });
+    lockPlate.addEventListener("click", (e) => { e.stopPropagation(); if (!boxUnlocked && (stage === "lock-found" || getLockAlignment() > 0.5)) openPinModal(); });
+    lockPlate.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openPinModal(); } });
 
     /* =========================================================================
-       STEP 5: PIN ENTRY MODAL (PIN = 0518)
+       步骤 5: 密码键盘 (0518)
        ========================================================================= */
     let enteredPin = "", hintShown = false;
-
     function openPinModal() {
-      const now = performance.now();
-      if (now - lastPinOpenMs < 350) return;
-      if (boxUnlocked || stage === "pin-entry") return;
-      lastPinOpenMs = now;
-
-      sound.playClick();
-      stage = "pin-entry";
-      enteredPin = "";
-      updatePinDots();
-      hidePrompt();
-      pinBackdrop.classList.add("open");
-      pinBackdrop.setAttribute("aria-hidden", "false");
+      const now = performance.now(); if (now - lastPinOpenMs < 350 || boxUnlocked || stage === "pin-entry") return;
+      lastPinOpenMs = now; sound.playClick();
+      stage = "pin-entry"; enteredPin = ""; updatePinDots(); hidePrompt();
+      pinBackdrop.classList.add("open"); pinBackdrop.setAttribute("aria-hidden", "false");
     }
-
     function closePinModal() {
       if (stage !== "pin-entry") return;
-      pinBackdrop.classList.remove("open");
-      pinBackdrop.setAttribute("aria-hidden", "true");
+      pinBackdrop.classList.remove("open"); pinBackdrop.setAttribute("aria-hidden", "true");
       stage = getLockAlignment() > 0.68 ? "lock-found" : "box-search";
-      showPrompt(
-        stage === "lock-found" ? "You found it — tap the lock ♥" : "Drag around the box to find the lock",
-        stage === "lock-found" ? "tap" : "orbit",
-        stage === "lock-found"
-      );
+      showPrompt(stage === "lock-found" ? "找到了，轻点解锁" : "拖动盒子寻找密码锁", stage === "lock-found" ? "tap" : "orbit", stage === "lock-found");
       startBoxPhysicsLoop();
     }
-
     document.getElementById("pinClose").addEventListener("click", closePinModal);
     pinBackdrop.addEventListener("click", (e) => { if (e.target === pinBackdrop) closePinModal(); });
     pinHintToggle.addEventListener("click", () => { hintShown = true; pinHintBar.textContent = CONFIG.pinHint; });
 
-    function updatePinDots(isError = false) {
-      pinDots.forEach((dot, i) => {
-        dot.classList.toggle("filled", i < enteredPin.length && !isError);
-        dot.classList.toggle("err", isError);
-      });
+    function updatePinDots(err = false) {
+      pinDots.forEach((d, i) => { d.classList.toggle("filled", i < enteredPin.length && !err); d.classList.toggle("err", err); });
     }
-
     function handlePinDigit(d) {
       if (stage !== "pin-entry" || enteredPin.length >= 4) return;
-      sound.playClick();
-      enteredPin += d; updatePinDots();
+      sound.playClick(); enteredPin += d; updatePinDots();
       if (enteredPin.length === 4) {
         if (enteredPin === CONFIG.pin) onPinCorrect();
         else later(() => {
@@ -2526,15 +1840,12 @@
         }, 120);
       }
     }
-
     document.getElementById("pinGrid").addEventListener("click", (e) => {
-      const btn = e.target.closest(".pin-key");
-      if (!btn) return;
+      const btn = e.target.closest(".pin-key"); if (!btn) return;
       if (btn.dataset.digit !== undefined) handlePinDigit(btn.dataset.digit);
       else if (btn.dataset.action === "clear") { sound.playClick(); enteredPin = ""; updatePinDots(); }
       else if (btn.dataset.action === "back") { sound.playClick(); enteredPin = enteredPin.slice(0, -1); updatePinDots(); }
     });
-
     window.addEventListener("keydown", (e) => {
       if (stage !== "pin-entry") return;
       if (/^[0-9]$/.test(e.key)) handlePinDigit(e.key);
@@ -2545,46 +1856,35 @@
     function onPinCorrect() {
       boxUnlocked = true; stage = "box-opening"; sound.playUnlock();
       lockPlate.querySelectorAll(".lock-digits-preview span").forEach((sp, i) => sp.textContent = CONFIG.pin[i] || "•");
-      spawnHeartBurst(window.innerWidth / 2, window.innerHeight * 0.48, 22, 4.0);
+      spawnHeartBurst(window.innerWidth / 2, window.innerHeight * 0.48, 20, 3.8);
       later(() => {
-        pinBackdrop.classList.remove("open");
-        pinBackdrop.setAttribute("aria-hidden", "true");
+        pinBackdrop.classList.remove("open"); pinBackdrop.setAttribute("aria-hidden", "true");
         lockPlate.classList.remove("found"); lockPlate.classList.add("unlocked");
         centerAura.classList.add("radiant");
-
         boxCube.style.transition = "transform 1.05s cubic-bezier(0.22, 1, 0.36, 1)";
-        boxYaw = Math.round(boxYaw / 360) * 360;
-        boxPitch = -22; applyBoxTransform();
+        boxYaw = Math.round(boxYaw / 360) * 360; boxPitch = -22; applyBoxTransform();
         later(() => {
-          boxCube.style.transition = "";
-          boxCube.classList.add("lid-open");
-          sound.playWhoosh();
+          boxCube.style.transition = ""; boxCube.classList.add("lid-open"); sound.playWhoosh();
           later(startEnvelopeRise, 920);
         }, 680);
       }, 320);
     }
 
     /* =========================================================================
-       STEP 6-9: ENVELOPE 360° RISE -> FLIP -> WAX BREAK -> DRAG UP -> 360° EXIT
+       步骤 6-9: 信封 360° 浮起 -> 翻面 -> 火漆印 -> 向上抽出信纸 -> 360° 下落
        ========================================================================= */
-    let envFlipped = false, envOpened = false, pullProgressPx = 0, pullDragging = false, pullStartY = 0;
+    let envFlipped = false, envOpened = false, pullPct = 0, pullDragging = false, pullStartY = 0;
 
     function startEnvelopeRise() {
-      stage = "env-enter";
-      envFlipped = false; envOpened = false; pullProgressPx = 0;
-      envFlipper.classList.remove("flipped");
-      envFlapWrap.classList.remove("open");
-      waxSeal.classList.remove("broken", "ready");
-      pullGuide.classList.remove("visible");
+      stage = "env-enter"; envFlipped = false; envOpened = false; pullPct = 0;
+      envFlipper.classList.remove("flipped"); envFlapWrap.classList.remove("open");
+      waxSeal.classList.remove("broken", "ready"); pullGuide.classList.remove("visible");
       miniLetter.classList.remove("draggable", "dragging");
-      miniLetter.style.transition = ""; miniLetter.style.transform = "translateY(0px)";
+      miniLetter.style.transition = ""; miniLetter.style.transform = "translateY(0%)";
       envFloat.classList.add("paused");
 
-      envScene.classList.add("active");
-      boxCarrier.classList.add("sink-away");
-      roseLayer.classList.add("hidden");
-      sound.playWhoosh();
-      spawnHeartBurst(window.innerWidth / 2, window.innerHeight * 0.5, 16, 3.4);
+      envScene.classList.add("active"); boxCarrier.classList.add("sink-away"); bouquetLayer.classList.add("hidden");
+      sound.playWhoosh(); spawnHeartBurst(window.innerWidth / 2, window.innerHeight * 0.5, 14, 3.2);
 
       const startTime = performance.now(), dur = 1950;
       function tick(now) {
@@ -2595,10 +1895,8 @@
         if (t < 1) requestAnimationFrame(tick);
         else {
           envCarrier.style.transform = ""; envCarrier.style.opacity = "1";
-          envFloat.classList.remove("paused");
-          boxScene.classList.add("receded");
-          stage = "env-front";
-          showPrompt("Tap the envelope to flip it over", "tap", true);
+          envFloat.classList.remove("paused"); boxScene.classList.add("receded");
+          stage = "env-front"; showPrompt("轻点信封翻到背面", "tap", true);
         }
       }
       requestAnimationFrame(tick);
@@ -2606,51 +1904,41 @@
 
     envCarrier.addEventListener("click", () => {
       if (stage === "env-front") {
-        sound.playWhoosh();
-        envFlipped = true; envFlipper.classList.add("flipped");
+        sound.playWhoosh(); envFlipped = true; envFlipper.classList.add("flipped");
         stage = "env-back"; hidePrompt();
-        later(() => {
-          waxSeal.classList.add("ready");
-          showPrompt("Tap the heart seal to open", "tap", true);
-        }, 720);
+        later(() => { waxSeal.classList.add("ready"); showPrompt("轻点火漆印打开信封", "tap", true); }, 720);
       }
     });
 
     function spawnWaxShards(el) {
-      const r = el.getBoundingClientRect();
-      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-      spawnHeartBurst(cx, cy, 12, 3.2);
+      const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      spawnHeartBurst(cx, cy, 10, 2.8);
       for (let i = 0; i < 12; i++) {
-        const s = document.createElement("div");
-        s.className = "wax-shard";
-        const sz = 6 + Math.random() * 8;
-        s.style.width = `${sz}px`; s.style.height = `${sz * 0.78}px`;
-        s.style.left = `${cx}px`; s.style.top = `${cy}px`;
-        document.body.appendChild(s);
-        const ang = (TAU * i) / 12 + (Math.random() - 0.5) * 0.5;
-        const dist = 42 + Math.random() * 72;
+        const s = document.createElement("div"); s.className = "wax-shard";
+        const sz = 6 + Math.random() * 8; s.style.width = `${sz}px`; s.style.height = `${sz * 0.78}px`;
+        s.style.left = `${cx}px`; s.style.top = `${cy}px`; document.body.appendChild(s);
+        const ang = (TAU * i) / 12 + (Math.random() - 0.5) * 0.5, dist = 42 + Math.random() * 68;
         s.animate([
           { transform: "translate(-50%, -50%) scale(1) rotate(0deg)", opacity: 1 },
-          { transform: `translate(calc(-50% + ${Math.cos(ang) * dist}px), calc(-50% + ${Math.sin(ang) * dist + 44}px)) scale(0.35) rotate(${(Math.random() - 0.5) * 320}deg)`, opacity: 0 }
-        ], { duration: 700 + Math.random() * 260, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }).onfinish = () => s.remove();
+          { transform: `translate(calc(-50% + ${Math.cos(ang) * dist}px), calc(-50% + ${Math.sin(ang) * dist + 42}px)) scale(0.35) rotate(${(Math.random() - 0.5) * 320}deg)`, opacity: 0 }
+        ], { duration: 680 + Math.random() * 240, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }).onfinish = () => s.remove();
       }
     }
 
     waxSeal.addEventListener("click", (e) => {
-      e.stopPropagation();
-      if (stage !== "env-back" || envOpened) return;
+      e.stopPropagation(); if (stage !== "env-back" || envOpened) return;
       envOpened = true; stage = "env-open";
       sound.playWaxCrack(); spawnWaxShards(waxSeal);
-      waxSeal.classList.remove("ready"); waxSeal.classList.add("broken");
-      hidePrompt();
+      waxSeal.classList.remove("ready"); waxSeal.classList.add("broken"); hidePrompt();
       later(() => {
-        sound.playPaperSlide();
-        envFlapWrap.classList.add("open");
+        sound.playPaperSlide(); envFlapWrap.classList.add("open");
         later(() => {
-          miniLetter.style.transform = "translateY(-44px)";
+          // Peek smoothly out from the pocket cleanly IN FRONT of the open flap!
+          pullPct = -28;
+          miniLetter.style.transform = `translateY(${pullPct}%)`;
           miniLetter.classList.add("draggable");
           pullGuide.classList.add("visible");
-          showPrompt("Drag the letter upward", "up", true);
+          showPrompt("向上拖动抽出信纸", "up", true);
           stage = "letter-pull";
         }, 620);
       }, 240);
@@ -2666,15 +1954,16 @@
     miniLetter.addEventListener("pointermove", (e) => {
       if (!pullDragging || stage !== "letter-pull") return;
       const dy = e.clientY - pullStartY;
-      pullProgressPx = clamp(-44 + dy * (dy < 0 ? 1.05 : 0.35), -240, -18);
-      miniLetter.style.transform = `translateY(${pullProgressPx.toFixed(1)}px)`;
+      const h = miniLetter.getBoundingClientRect().height || 180;
+      const deltaPct = (dy / h) * 100;
+      pullPct = clamp(-28 + deltaPct * (dy < 0 ? 1.15 : 0.35), -118, -12);
+      miniLetter.style.transform = `translateY(${pullPct.toFixed(1)}%)`;
     });
     const endLetterPull = () => {
-      if (!pullDragging) return;
-      pullDragging = false; miniLetter.classList.remove("dragging");
+      if (!pullDragging) return; pullDragging = false; miniLetter.classList.remove("dragging");
       if (stage !== "letter-pull") return;
-      if (pullProgressPx <= -118) completeLetterExtraction();
-      else { miniLetter.style.transform = "translateY(-44px)"; pullGuide.classList.add("visible"); }
+      if (pullPct <= -64) completeLetterExtraction();
+      else { pullPct = -28; miniLetter.style.transform = "translateY(-28%)"; pullGuide.classList.add("visible"); }
     };
     miniLetter.addEventListener("pointerup", endLetterPull);
     miniLetter.addEventListener("pointercancel", endLetterPull);
@@ -2683,15 +1972,14 @@
       stage = "env-exit"; hidePrompt(); pullGuide.classList.remove("visible"); miniLetter.classList.remove("draggable");
       sound.playPaperSlide();
       miniLetter.style.transition = "transform 0.85s cubic-bezier(0.22, 1, 0.36, 1)";
-      miniLetter.style.transform = "translateY(-240px) scale(1.06)";
+      miniLetter.style.transform = "translateY(-115%) scale(1.04)";
       envFloat.classList.add("paused");
       later(() => {
         sound.playWhoosh();
         const startTime = performance.now(), dur = 1500;
         function tick(now) {
           if (stage !== "env-exit") return;
-          const t = Math.min(1, (now - startTime) / dur);
-          const ease = t * t * (2.4 - 1.4 * t);
+          const t = Math.min(1, (now - startTime) / dur), ease = t * t * (2.4 - 1.4 * t);
           envCarrier.style.transform = `translateY(${(ease * Math.max(460, window.innerHeight * 0.72)).toFixed(1)}px) rotateY(${(360 * ease).toFixed(1)}deg) scale(${(1 - 0.38 * ease).toFixed(3)})`;
           envCarrier.style.opacity = Math.max(0, 1 - t * 1.15).toFixed(3);
           if (t < 1) requestAnimationFrame(tick);
@@ -2703,17 +1991,13 @@
     }
 
     /* =========================================================================
-       STEP 10: FULL-SCREEN SCROLLABLE LETTER
+       步骤 10: 全屏滚动阅读信件
        ========================================================================= */
     function openFullScreenLetter() {
-      stage = "letter-read";
-      letterOverlay.scrollTop = 0;
-      letterOverlay.classList.add("visible");
-      readTearBtn.classList.add("visible");
+      stage = "letter-read"; letterOverlay.scrollTop = 0;
+      letterOverlay.classList.add("visible"); readTearBtn.classList.add("visible");
       updateReadProgress();
-      later(() => {
-        if (stage === "letter-read" && letterOverlay.scrollTop < 40) scrollCue.classList.add("visible");
-      }, 700);
+      later(() => { if (stage === "letter-read" && letterOverlay.scrollTop < 40) scrollCue.classList.add("visible"); }, 700);
     }
     function updateReadProgress() {
       const max = letterOverlay.scrollHeight - letterOverlay.clientHeight;
@@ -2725,14 +2009,11 @@
     readTearBtn.addEventListener("click", enterTearMode);
 
     /* =========================================================================
-       STEP 11: REAL-TIME PAPER TEARING PHYSICS & AUDIO
+       步骤 11: 真实纸张撕裂物理引擎（支持中英文混排换行！）
        ========================================================================= */
-    const tearCanvas = document.getElementById("tearCanvas");
-    const tctx = tearCanvas.getContext("2d");
-    const modeTearBtn = document.getElementById("modeTearBtn");
-    const modeMoveBtn = document.getElementById("modeMoveBtn");
-    const resetPaperBtn = document.getElementById("resetPaperBtn");
-    const backToReadBtn = document.getElementById("backToReadBtn");
+    const tearCanvas = document.getElementById("tearCanvas"), tctx = tearCanvas.getContext("2d");
+    const modeTearBtn = document.getElementById("modeTearBtn"), modeMoveBtn = document.getElementById("modeMoveBtn");
+    const resetPaperBtn = document.getElementById("resetPaperBtn"), backToReadBtn = document.getElementById("backToReadBtn");
 
     let tearMode = "tear", sheetW = 420, sheetH = 580, sheetCanvas = null;
     let pieces = [], particles = [], tearRaf = null, nextPieceId = 1;
@@ -2740,134 +2021,136 @@
 
     modeTearBtn.addEventListener("click", () => {
       tearMode = "tear"; modeTearBtn.classList.add("active"); modeMoveBtn.classList.remove("active");
-      tearCanvas.style.cursor = "crosshair";
-      tearHintPill.textContent = "Drag across any edge to tear the paper";
+      tearCanvas.style.cursor = "crosshair"; tearHintPill.textContent = "从边缘划过即可撕开信纸";
     });
     modeMoveBtn.addEventListener("click", () => {
       tearMode = "move"; modeMoveBtn.classList.add("active"); modeTearBtn.classList.remove("active");
-      tearCanvas.style.cursor = "grab";
-      tearHintPill.textContent = "Drag & toss any torn piece";
+      tearCanvas.style.cursor = "grab"; tearHintPill.textContent = "拖动或甩开碎片";
     });
     resetPaperBtn.addEventListener("click", () => {
-      sound.playPaperSlide(); buildInitialPiece();
-      tearHintPill.textContent = "Drag across any edge to tear the paper";
+      sound.playPaperSlide(); buildInitialPiece(); tearHintPill.textContent = "从边缘划过即可撕开信纸";
     });
     backToReadBtn.addEventListener("click", () => { sound.playClick(); exitTearMode(); });
 
     function enterTearMode() {
-      sound.unlock(); sound.playPaperSlide();
-      stage = "paper-tear";
-      letterOverlay.classList.remove("visible");
-      readTearBtn.classList.remove("visible");
-      scrollCue.classList.remove("visible");
-      readProgress.style.width = "0%";
-      tearStage.classList.add("active");
-      tearToolbar.classList.add("visible");
-      tearHintPill.classList.add("visible");
-      tearHintPill.textContent = "Drag across any edge to tear the paper";
-      tearMode = "tear";
-      modeTearBtn.classList.add("active"); modeMoveBtn.classList.remove("active");
+      sound.unlock(); sound.playPaperSlide(); stage = "paper-tear";
+      letterOverlay.classList.remove("visible"); readTearBtn.classList.remove("visible");
+      scrollCue.classList.remove("visible"); readProgress.style.width = "0%";
+      tearStage.classList.add("active"); tearToolbar.classList.add("visible");
+      tearHintPill.classList.add("visible"); tearHintPill.textContent = "从边缘划过即可撕开信纸";
+      tearMode = "tear"; modeTearBtn.classList.add("active"); modeMoveBtn.classList.remove("active");
       initTearCanvasSize(); buildLetterTextureCanvas(); buildInitialPiece(); startTearLoop();
     }
     function exitTearMode() {
-      sound.stopTear();
-      tearStage.classList.remove("active");
-      tearToolbar.classList.remove("visible");
-      tearHintPill.classList.remove("visible");
-      if (tearRaf) { cancelAnimationFrame(tearRaf); tearRaf = null; }
+      sound.stopTear(); tearStage.classList.remove("active"); tearToolbar.classList.remove("visible");
+      tearHintPill.classList.remove("visible"); if (tearRaf) { cancelAnimationFrame(tearRaf); tearRaf = null; }
       openFullScreenLetter();
     }
     function initTearCanvasSize() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      tearCanvas.width = window.innerWidth * dpr;
-      tearCanvas.height = window.innerHeight * dpr;
+      tearCanvas.width = window.innerWidth * dpr; tearCanvas.height = window.innerHeight * dpr;
       tctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
-    function wrapCanvasLines(ctx, text, maxW) {
-      const words = text.split(/\s+/), lines = [];
+
+    // 中英文混排智能换行（中文逐字换行，英文单词完整保留！）
+    function wrapMixedLines(ctx, text, maxW) {
+      const tokens = text.match(/[A-Za-z0-9/]+|./g) || [];
+      const lines = [];
       let line = "";
-      for (const w of words) {
-        const test = line ? line + " " + w : w;
-        if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = w; }
-        else line = test;
+      for (const tok of tokens) {
+        const test = line + tok;
+        if (ctx.measureText(test).width > maxW && line) {
+          lines.push(line);
+          line = tok.trimStart();
+        } else {
+          line = test;
+        }
       }
       if (line) lines.push(line);
       return lines;
     }
+
     function buildLetterTextureCanvas() {
       const vw = window.innerWidth, vh = window.innerHeight;
-      sheetW = Math.round(Math.min(vw * 0.84, 520));
-      sheetH = Math.round(Math.min(vh * 0.74, sheetW * 1.38));
+      sheetW = Math.round(Math.min(vw * 0.86, 520));
+      sheetH = Math.round(Math.min(vh * 0.75, sheetW * 1.42));
       const scale = 2;
       sheetCanvas = document.createElement("canvas");
       sheetCanvas.width = sheetW * scale; sheetCanvas.height = sheetH * scale;
-      const ctx = sheetCanvas.getContext("2d");
-      ctx.scale(scale, scale);
+      const ctx = sheetCanvas.getContext("2d"); ctx.scale(scale, scale);
 
       const g = ctx.createLinearGradient(0, 0, sheetW, sheetH);
-      g.addColorStop(0, "#ffffff"); g.addColorStop(0.55, "#fff8fa"); g.addColorStop(1, "#faeaf0");
+      g.addColorStop(0, "#ffffff"); g.addColorStop(0.58, "#fcf9fa"); g.addColorStop(1, "#f2e8eb");
       ctx.fillStyle = g; ctx.fillRect(0, 0, sheetW, sheetH);
 
-      for (let i = 0; i < 850; i++) {
-        const a = Math.random() * 0.032;
-        ctx.fillStyle = `rgba(186,98,132,${a})`;
+      for (let i = 0; i < 800; i++) {
+        const a = Math.random() * 0.028;
+        ctx.fillStyle = `rgba(140,98,110,${a})`;
         ctx.fillRect(Math.random() * sheetW, Math.random() * sheetH, Math.random() * 2 + 0.5, Math.random() * 1.4 + 0.4);
       }
-      ctx.strokeStyle = "rgba(212, 118, 152, 0.12)"; ctx.lineWidth = 0.75;
-      for (let y = 78; y < sheetH - 36; y += 22) { ctx.beginPath(); ctx.moveTo(30, y); ctx.lineTo(sheetW - 30, y); ctx.stroke(); }
+      ctx.strokeStyle = "rgba(164, 128, 138, 0.11)"; ctx.lineWidth = 0.75;
+      for (let y = 78; y < sheetH - 34; y += 22) { ctx.beginPath(); ctx.moveTo(28, y); ctx.lineTo(sheetW - 28, y); ctx.stroke(); }
 
-      ctx.strokeStyle = "rgba(212, 118, 152, 0.36)"; ctx.lineWidth = 1;
-      ctx.strokeRect(16, 16, sheetW - 32, sheetH - 32);
-      ctx.strokeStyle = "rgba(212, 118, 152, 0.18)";
-      ctx.strokeRect(22, 22, sheetW - 44, sheetH - 44);
+      ctx.strokeStyle = "rgba(164, 128, 138, 0.34)"; ctx.lineWidth = 1;
+      ctx.strokeRect(15, 15, sheetW - 30, sheetH - 30);
+      ctx.strokeStyle = "rgba(164, 128, 138, 0.16)";
+      ctx.strokeRect(21, 21, sheetW - 42, sheetH - 42);
 
-      const padX = Math.max(32, sheetW * 0.095);
-      ctx.fillStyle = "#7c4b60";
-      ctx.font = `500 ${Math.max(8.5, sheetW * 0.02)}px 'Quicksand', sans-serif`;
-      ctx.textAlign = "right";
-      ctx.fillText(CONFIG.date.toUpperCase(), sheetW - padX, 48);
+      const padX = Math.max(28, sheetW * 0.085);
+      const maxW = sheetW - padX * 2;
+      let y = 48;
 
+      // PDF 标题
       ctx.textAlign = "left";
-      ctx.fillStyle = "#8c1d43";
-      ctx.font = `italic ${Math.max(26, sheetW * 0.07)}px 'Pinyon Script', Georgia, serif`;
-      ctx.fillText(CONFIG.salutation, padX, 86);
+      ctx.fillStyle = "#6e3b4a";
+      const titleSize = Math.max(13, Math.min(16.5, sheetW * 0.033));
+      ctx.font = `600 ${titleSize}px 'Noto Serif SC', 'Songti SC', serif`;
+      for (const ln of wrapMixedLines(ctx, CONFIG.title, maxW)) {
+        ctx.fillText(ln, padX, y); y += titleSize * 1.5;
+      }
+      y += 6;
 
-      const bfs = Math.max(10.8, Math.min(13.2, sheetW * 0.026));
-      ctx.font = `400 ${bfs}px Lora, Georgia, serif`;
-      const lh = bfs * 1.62;
-      let y = 114;
-      for (let i = 0; i < CONFIG.paragraphs.length; i++) {
-        const raw = CONFIG.paragraphs[i];
-        const isHi = raw.startsWith("HIGHLIGHT:");
-        const text = isHi ? raw.replace("HIGHLIGHT:", "") : raw;
-        ctx.fillStyle = isHi ? "#8c1d43" : "#472030";
-        ctx.font = isHi ? `italic 600 ${bfs + 1.5}px Georgia, serif` : `400 ${bfs}px Lora, Georgia, serif`;
-        for (const ln of wrapCanvasLines(ctx, text, sheetW - padX * 2)) {
-          if (y > sheetH - 106) break;
+      // 13/11/2026 + 引用句
+      const metaSize = Math.max(8.5, Math.min(10.5, sheetW * 0.021));
+      ctx.fillStyle = "#9c6272";
+      ctx.font = `400 ${metaSize}px 'Noto Sans SC', sans-serif`;
+      ctx.fillText(CONFIG.date1, padX, y); y += metaSize * 1.65;
+
+      const bodySize = Math.max(9.2, Math.min(11.6, sheetW * 0.0235));
+      const lh = bodySize * 1.68;
+      ctx.fillStyle = "#6f5960";
+      ctx.font = `400 ${bodySize}px 'Noto Serif SC', 'Songti SC', serif`;
+      for (const ln of wrapMixedLines(ctx, CONFIG.quote, maxW)) {
+        ctx.fillText(ln, padX, y); y += lh;
+      }
+      y += 6;
+
+      // 23/11/2026 + 正文
+      ctx.fillStyle = "#9c6272";
+      ctx.font = `400 ${metaSize}px 'Noto Sans SC', sans-serif`;
+      ctx.fillText(CONFIG.date2, padX, y); y += metaSize * 1.75;
+
+      ctx.fillStyle = "#38272c";
+      ctx.font = `400 ${bodySize}px 'Noto Serif SC', 'Songti SC', serif`;
+      for (const para of CONFIG.paragraphs) {
+        for (const ln of wrapMixedLines(ctx, para, maxW)) {
+          if (y > sheetH - 42) break;
           ctx.fillText(ln, padX, y); y += lh;
         }
-        y += lh * 0.5;
-        if (y > sheetH - 106) break;
+        y += bodySize * 0.65;
+        if (y > sheetH - 42) break;
       }
 
-      const cy = Math.max(y + 8, sheetH - 82);
-      ctx.textAlign = "right"; ctx.fillStyle = "#7c4b60";
-      ctx.font = `italic ${Math.max(12.5, sheetW * 0.03)}px Georgia, serif`;
-      ctx.fillText(CONFIG.closingLabel, sheetW - padX, cy);
-      ctx.fillStyle = "#8c1d43";
-      ctx.font = `italic ${Math.max(22, sheetW * 0.056)}px 'Pinyon Script', Georgia, serif`;
-      ctx.fillText(CONFIG.signoff, sheetW - padX, cy + 28);
+      // 底部火漆心章
+      const sx = sheetW - padX - 18, sy = sheetH - 44;
+      const sg = ctx.createRadialGradient(sx - 4, sy - 4, 2, sx, sy, 15);
+      sg.addColorStop(0, "#be7d8e"); sg.addColorStop(0.6, "#8f475b"); sg.addColorStop(1, "#5f2737");
+      ctx.beginPath(); ctx.arc(sx, sy, 15, 0, TAU); ctx.fillStyle = sg; ctx.fill();
+      ctx.fillStyle = "#f8edf0";
+      drawMiniHeart(ctx, sx, sy + 1, 11);
 
-      const sx = padX + 18, sy = sheetH - 50;
-      const sg = ctx.createRadialGradient(sx - 5, sy - 5, 2, sx, sy, 18);
-      sg.addColorStop(0, "#ff79ac"); sg.addColorStop(0.6, "#cf356c"); sg.addColorStop(1, "#881440");
-      ctx.beginPath(); ctx.arc(sx, sy, 18, 0, TAU); ctx.fillStyle = sg; ctx.fill();
-      ctx.fillStyle = "#fff2f7";
-      drawMiniHeart(ctx, sx, sy + 1, 14);
-
-      ctx.strokeStyle = "rgba(212, 77, 122, 0.3)";
-      ctx.setLineDash([4, 4]); ctx.lineWidth = 1.2;
-      ctx.beginPath(); ctx.moveTo(sheetW - 4, sheetH * 0.34); ctx.lineTo(sheetW - 24, sheetH * 0.36); ctx.stroke();
+      ctx.strokeStyle = "rgba(156, 98, 114, 0.3)"; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.1;
+      ctx.beginPath(); ctx.moveTo(sheetW - 4, sheetH * 0.34); ctx.lineTo(sheetW - 22, sheetH * 0.36); ctx.stroke();
       ctx.setLineDash([]);
     }
 
@@ -2878,51 +2161,43 @@
           { x: 0, y: 0, torn: false }, { x: sheetW, y: 0, torn: false },
           { x: sheetW, y: sheetH, torn: false }, { x: 0, y: sheetH, torn: false }
         ],
-        tx: (window.innerWidth - sheetW) / 2,
-        ty: (window.innerHeight - sheetH) / 2 - 12,
-        rot: (Math.random() - 0.5) * 0.025,
-        vx: 0, vy: 0, vrot: 0, falling: false,
+        tx: (window.innerWidth - sheetW) / 2, ty: (window.innerHeight - sheetH) / 2 - 12,
+        rot: (Math.random() - 0.5) * 0.02, vx: 0, vy: 0, vrot: 0, falling: false,
         swayPhase: Math.random() * TAU, opacity: 1, area: sheetW * sheetH
       }];
       particles = []; activeTear = null; activeGrab = null;
     }
 
     function worldToLocal(p, wx, wy) {
-      const cx = sheetW / 2, cy = sheetH / 2;
-      const dx = wx - (p.tx + cx), dy = wy - (p.ty + cy);
+      const cx = sheetW / 2, cy = sheetH / 2, dx = wx - (p.tx + cx), dy = wy - (p.ty + cy);
       const c = Math.cos(-p.rot), s = Math.sin(-p.rot);
       return { x: dx * c - dy * s + cx, y: dx * s + dy * c + cy };
     }
     function localToWorld(p, lx, ly) {
-      const cx = sheetW / 2, cy = sheetH / 2;
-      const dx = lx - cx, dy = ly - cy;
+      const cx = sheetW / 2, cy = sheetH / 2, dx = lx - cx, dy = ly - cy;
       const c = Math.cos(p.rot), s = Math.sin(p.rot);
       return { x: dx * c - dy * s + p.tx + cx, y: dx * s + dy * c + p.ty + cy };
     }
     function pointInPoly(pt, V) {
       let ins = false;
       for (let i = 0, j = V.length - 1; i < V.length; j = i++) {
-        if (((V[i].y > pt.y) !== (V[j].y > pt.y)) &&
-            (pt.x < ((V[j].x - V[i].x) * (pt.y - V[i].y)) / (V[j].y - V[i].y + 1e-9) + V[i].x)) ins = !ins;
+        if (((V[i].y > pt.y) !== (V[j].y > pt.y)) && (pt.x < ((V[j].x - V[i].x) * (pt.y - V[i].y)) / (V[j].y - V[i].y + 1e-9) + V[i].x)) ins = !ins;
       }
       return ins;
     }
     function distToPolyEdge(pt, V) {
       let min = Infinity;
       for (let i = 0; i < V.length; i++) {
-        const a = V[i], b = V[(i + 1) % V.length];
-        const dx = b.x - a.x, dy = b.y - a.y, l2 = dx * dx + dy * dy || 1;
+        const a = V[i], b = V[(i + 1) % V.length], dx = b.x - a.x, dy = b.y - a.y, l2 = dx * dx + dy * dy || 1;
         const t = clamp(((pt.x - a.x) * dx + (pt.y - a.y) * dy) / l2, 0, 1);
         min = Math.min(min, Math.hypot(pt.x - (a.x + t * dx), pt.y - (a.y + t * dy)));
       }
       return min;
     }
     function segIntersect(a, b, c, d) {
-      const rX = b.x - a.x, rY = b.y - a.y, sX = d.x - c.x, sY = d.y - c.y;
-      const denom = rX * sY - rY * sX;
+      const rX = b.x - a.x, rY = b.y - a.y, sX = d.x - c.x, sY = d.y - c.y, denom = rX * sY - rY * sX;
       if (Math.abs(denom) < 1e-8) return null;
-      const t = ((c.x - a.x) * sY - (c.y - a.y) * sX) / denom;
-      const u = ((c.x - a.x) * rY - (c.y - a.y) * rX) / denom;
+      const t = ((c.x - a.x) * sY - (c.y - a.y) * sX) / denom, u = ((c.x - a.x) * rY - (c.y - a.y) * rX) / denom;
       return t >= 0 && t <= 1 && u >= 0 && u <= 1 ? { t, u, x: a.x + t * rX, y: a.y + t * rY } : null;
     }
     function polySignedArea(V) {
@@ -2934,15 +2209,11 @@
       const out = [];
       for (let i = 0; i < pts.length - 1; i++) {
         const a = pts[i], b = pts[i + 1], dx = b.x - a.x, dy = b.y - a.y;
-        const dist = Math.hypot(dx, dy), steps = Math.max(1, Math.round(dist / 8));
-        const nx = -dy / (dist || 1), ny = dx / (dist || 1);
+        const dist = Math.hypot(dx, dy), steps = Math.max(1, Math.round(dist / 8)), nx = -dy / (dist || 1), ny = dx / (dist || 1);
         for (let s = 0; s < steps; s++) {
           const t = s / steps;
           if (i === 0 && s === 0) out.push({ x: a.x, y: a.y });
-          else {
-            const j = (Math.random() - 0.5) * 6.8 + Math.sin((i * 11 + s) * 1.9) * 2.1;
-            out.push({ x: a.x + dx * t + nx * j, y: a.y + dy * t + ny * j });
-          }
+          else { const j = (Math.random() - 0.5) * 6.8 + Math.sin((i * 11 + s) * 1.9) * 2.1; out.push({ x: a.x + dx * t + nx * j, y: a.y + dy * t + ny * j }); }
         }
       }
       out.push({ x: pts[pts.length - 1].x, y: pts[pts.length - 1].y });
@@ -2954,16 +2225,14 @@
           x: wx + (Math.random() - 0.5) * 10, y: wy + (Math.random() - 0.5) * 10,
           vx: (Math.random() - 0.5) * 2.6 * spread, vy: (Math.random() - 0.8) * 2.2 * spread,
           w: 2 + Math.random() * 4.5, h: 1 + Math.random() * 2.2,
-          rot: Math.random() * Math.PI, vrot: (Math.random() - 0.5) * 0.2,
-          life: 1, decay: 0.015 + Math.random() * 0.02
+          rot: Math.random() * Math.PI, vrot: (Math.random() - 0.5) * 0.2, life: 1, decay: 0.015 + Math.random() * 0.02
         });
       }
     }
 
     function trySplitPiece(piece, rawLocalPts, forceExtend = false) {
       if (rawLocalPts.length < 2) return false;
-      const pts = rawLocalPts.map(p => ({ x: p.x, y: p.y }));
-      const ext = forceExtend ? 180 : 48;
+      const pts = rawLocalPts.map(p => ({ x: p.x, y: p.y })), ext = forceExtend ? 180 : 48;
       const a0 = pts[0], a1 = pts[1], l0 = Math.hypot(a1.x - a0.x, a1.y - a0.y) || 1;
       pts[0] = { x: a0.x - ((a1.x - a0.x) / l0) * ext, y: a0.y - ((a1.y - a0.y) / l0) * ext };
       const b0 = pts[pts.length - 2], b1 = pts[pts.length - 1], l1 = Math.hypot(b1.x - b0.x, b1.y - b0.y) || 1;
@@ -2976,13 +2245,10 @@
           const hit = segIntersect(pts[s], pts[s + 1], V[ei], V[(ei + 1) % n]);
           if (hit) sh.push({ edgeIdx: ei, edgeT: hit.u, pathPos: s + hit.t, segIdx: s, x: hit.x, y: hit.y });
         }
-        sh.sort((a, b) => a.pathPos - b.pathPos);
-        hits.push(...sh);
+        sh.sort((a, b) => a.pathPos - b.pathPos); hits.push(...sh);
       }
       const clean = [];
-      for (const h of hits) {
-        if (!clean.length || Math.hypot(h.x - clean[clean.length - 1].x, h.y - clean[clean.length - 1].y) > 16) clean.push(h);
-      }
+      for (const h of hits) if (!clean.length || Math.hypot(h.x - clean[clean.length - 1].x, h.y - clean[clean.length - 1].y) > 16) clean.push(h);
       if (clean.length < 2) return false;
       const A = clean[0], B = clean[clean.length - 1];
       if (Math.hypot(B.x - A.x, B.y - A.y) < 34) return false;
@@ -3019,36 +2285,24 @@
 
       const area1 = Math.abs(polySignedArea(p1)), area2 = Math.abs(polySignedArea(p2));
       if (area1 < 750 || area2 < 750) return false;
-
-      const dx = B.x - A.x, dy = B.y - A.y, len = Math.hypot(dx, dy) || 1;
-      const nx = -dy / len, ny = dx / len;
+      const dx = B.x - A.x, dy = B.y - A.y, len = Math.hypot(dx, dy) || 1, nx = -dy / len, ny = dx / len;
       const midSeam = seam[Math.floor(seam.length / 2)];
       const c1 = p1.reduce((acc, v) => ({ x: acc.x + v.x / p1.length, y: acc.y + v.y / p1.length }), { x: 0, y: 0 });
       const sign = ((c1.x - midSeam.x) * nx + (c1.y - midSeam.y) * ny) >= 0 ? 1 : -1;
-      const rc = Math.cos(piece.rot), rs = Math.sin(piece.rot);
-      const wnx = nx * rc - ny * rs, wny = nx * rs + ny * rc;
-      const total = sheetW * sheetH;
+      const rc = Math.cos(piece.rot), rs = Math.sin(piece.rot), wnx = nx * rc - ny * rs, wny = nx * rs + ny * rc, total = sheetW * sheetH;
 
       const mk = (verts, area, sgn) => ({
-        id: nextPieceId++, verts,
-        tx: piece.tx + wnx * sgn * 8, ty: piece.ty + wny * sgn * 8,
-        rot: piece.rot + sgn * 0.028,
-        vx: piece.vx + wnx * sgn * (2.6 + Math.random() * 1.4),
-        vy: piece.vy + wny * sgn * (1.8 + Math.random() * 1.2) - 0.5,
-        vrot: sgn * (0.014 + Math.random() * 0.016),
-        falling: area < total * 0.28,
-        swayPhase: Math.random() * TAU, opacity: 1, area
+        id: nextPieceId++, verts, tx: piece.tx + wnx * sgn * 8, ty: piece.ty + wny * sgn * 8,
+        rot: piece.rot + sgn * 0.028, vx: piece.vx + wnx * sgn * (2.6 + Math.random() * 1.4),
+        vy: piece.vy + wny * sgn * (1.8 + Math.random() * 1.2) - 0.5, vrot: sgn * (0.014 + Math.random() * 0.016),
+        falling: area < total * 0.28, swayPhase: Math.random() * TAU, opacity: 1, area
       });
-
       const idx = pieces.findIndex(p => p.id === piece.id);
       if (idx !== -1) pieces.splice(idx, 1, mk(p1, area1, sign), mk(p2, area2, -sign));
-
       for (let i = 0; i < seam.length; i += Math.max(1, Math.floor(seam.length / 10))) {
-        const wp = localToWorld(piece, seam[i].x, seam[i].y);
-        spawnPaperFibers(wp.x, wp.y, 2, 1.3);
+        const wp = localToWorld(piece, seam[i].x, seam[i].y); spawnPaperFibers(wp.x, wp.y, 2, 1.3);
       }
-      sound.playRipSnap();
-      tearHintPill.textContent = "Keep tearing any piece — or switch to Move";
+      sound.playRipSnap(); tearHintPill.textContent = "继续撕开碎片，或切换为移动";
       return true;
     }
 
@@ -3062,66 +2316,49 @@
     }
 
     tearCanvas.addEventListener("pointerdown", (e) => {
-      if (stage !== "paper-tear") return;
-      sound.unlock();
+      if (stage !== "paper-tear") return; sound.unlock();
       const wx = e.clientX, wy = e.clientY;
       if (tearMode === "move") {
-        const p = findTopPieceAt(wx, wy, 10);
-        if (!p) return;
+        const p = findTopPieceAt(wx, wy, 10); if (!p) return;
         pieces = pieces.filter(x => x.id !== p.id); pieces.push(p); p.falling = false;
         activeGrab = { pieceId: p.id, offsetX: wx - p.tx, offsetY: wy - p.ty, lastX: wx, lastY: wy, vx: 0, vy: 0 };
-        tearCanvas.style.cursor = "grabbing";
-        tearCanvas.setPointerCapture(e.pointerId);
-        return;
+        tearCanvas.style.cursor = "grabbing"; tearCanvas.setPointerCapture(e.pointerId); return;
       }
-      let p = findTopPieceAt(wx, wy, 28) || pieces.reduce((b, c) => (!b || c.area > b.area ? c : b), null);
+      const p = findTopPieceAt(wx, wy, 28) || pieces.reduce((b, c) => (!b || c.area > b.area ? c : b), null);
       if (!p) return;
       activeTear = { pieceId: p.id, localPts: [worldToLocal(p, wx, wy)], worldPts: [{ x: wx, y: wy }], lastX: wx, lastY: wy };
-      lastTearTime = performance.now();
-      tearCanvas.setPointerCapture(e.pointerId);
+      lastTearTime = performance.now(); tearCanvas.setPointerCapture(e.pointerId);
     });
-
     tearCanvas.addEventListener("pointermove", (e) => {
       const wx = e.clientX, wy = e.clientY;
       if (activeGrab) {
         const p = pieces.find(x => x.id === activeGrab.pieceId); if (!p) return;
         activeGrab.vx = (wx - activeGrab.lastX) * 0.72; activeGrab.vy = (wy - activeGrab.lastY) * 0.72;
         activeGrab.lastX = wx; activeGrab.lastY = wy;
-        p.tx = wx - activeGrab.offsetX; p.ty = wy - activeGrab.offsetY; p.rot += activeGrab.vx * 0.0022;
-        return;
+        p.tx = wx - activeGrab.offsetX; p.ty = wy - activeGrab.offsetY; p.rot += activeGrab.vx * 0.0022; return;
       }
       if (!activeTear) return;
       const p = pieces.find(x => x.id === activeTear.pieceId); if (!p) return;
-      const dist = Math.hypot(wx - activeTear.lastX, wy - activeTear.lastY);
-      if (dist < 4) return;
-      const now = performance.now(), speed = (dist / Math.max(8, now - lastTearTime)) * 1000;
-      lastTearTime = now;
+      const dist = Math.hypot(wx - activeTear.lastX, wy - activeTear.lastY); if (dist < 4) return;
+      const now = performance.now(), speed = (dist / Math.max(8, now - lastTearTime)) * 1000; lastTearTime = now;
       const lp = worldToLocal(p, wx, wy);
-      activeTear.localPts.push(lp); activeTear.worldPts.push({ x: wx, y: wy });
-      activeTear.lastX = wx; activeTear.lastY = wy;
-      if (pointInPoly(lp, p.verts)) {
-        sound.updateTear(speed);
-        if (Math.random() < 0.7) spawnPaperFibers(wx, wy, 1, 0.9);
-      } else sound.updateTear(0);
+      activeTear.localPts.push(lp); activeTear.worldPts.push({ x: wx, y: wy }); activeTear.lastX = wx; activeTear.lastY = wy;
+      if (pointInPoly(lp, p.verts)) { sound.updateTear(speed); if (Math.random() < 0.7) spawnPaperFibers(wx, wy, 1, 0.9); }
+      else sound.updateTear(0);
       if (activeTear.localPts.length >= 4 && !pointInPoly(lp, p.verts)) {
         if (trySplitPiece(p, activeTear.localPts, false)) { sound.stopTear(); activeTear = null; }
       }
     });
-
     function endTearOrGrab() {
       if (activeGrab) {
         const p = pieces.find(x => x.id === activeGrab.pieceId);
-        if (p) {
-          p.vx = activeGrab.vx; p.vy = activeGrab.vy; p.vrot = activeGrab.vx * 0.002;
-          if (p.vy > 6 || p.ty > window.innerHeight * 0.75) p.falling = true;
-        }
+        if (p) { p.vx = activeGrab.vx; p.vy = activeGrab.vy; p.vrot = activeGrab.vx * 0.002; if (p.vy > 6 || p.ty > window.innerHeight * 0.75) p.falling = true; }
         activeGrab = null; tearCanvas.style.cursor = "grab";
       }
       if (activeTear) {
         const p = pieces.find(x => x.id === activeTear.pieceId);
         if (p && activeTear.localPts.length >= 2) {
-          const fw = activeTear.worldPts[0], lw = activeTear.worldPts[activeTear.worldPts.length - 1];
-          const dd = Math.hypot(lw.x - fw.x, lw.y - fw.y);
+          const fw = activeTear.worldPts[0], lw = activeTear.worldPts[activeTear.worldPts.length - 1], dd = Math.hypot(lw.x - fw.x, lw.y - fw.y);
           if (dd > 42) trySplitPiece(p, activeTear.localPts, dd > 85);
         }
         activeTear = null;
@@ -3133,43 +2370,22 @@
 
     function drawPiece(piece) {
       const cx = sheetW / 2, cy = sheetH / 2, V = piece.verts;
-      tctx.save();
-      tctx.globalAlpha = piece.opacity;
-      tctx.translate(piece.tx + cx, piece.ty + cy);
-      tctx.rotate(piece.rot);
-      tctx.translate(-cx, -cy);
-
-      tctx.save();
-      tctx.shadowColor = "rgba(150, 58, 92, 0.24)";
-      tctx.shadowBlur = piece.falling ? 18 : 28;
-      tctx.shadowOffsetY = piece.falling ? 10 : 14;
-      tctx.beginPath();
-      V.forEach((v, i) => (i === 0 ? tctx.moveTo(v.x, v.y) : tctx.lineTo(v.x, v.y)));
-      tctx.closePath();
-      tctx.fillStyle = "#fff8fa";
-      tctx.fill();
-      tctx.restore();
-
-      tctx.save();
-      tctx.beginPath();
-      V.forEach((v, i) => (i === 0 ? tctx.moveTo(v.x, v.y) : tctx.lineTo(v.x, v.y)));
-      tctx.closePath();
-      tctx.clip();
+      tctx.save(); tctx.globalAlpha = piece.opacity;
+      tctx.translate(piece.tx + cx, piece.ty + cy); tctx.rotate(piece.rot); tctx.translate(-cx, -cy);
+      tctx.save(); tctx.shadowColor = "rgba(86, 48, 60, 0.24)"; tctx.shadowBlur = piece.falling ? 18 : 28; tctx.shadowOffsetY = piece.falling ? 10 : 14;
+      tctx.beginPath(); V.forEach((v, i) => (i === 0 ? tctx.moveTo(v.x, v.y) : tctx.lineTo(v.x, v.y))); tctx.closePath();
+      tctx.fillStyle = "#fcf9fa"; tctx.fill(); tctx.restore();
+      tctx.save(); tctx.beginPath(); V.forEach((v, i) => (i === 0 ? tctx.moveTo(v.x, v.y) : tctx.lineTo(v.x, v.y))); tctx.closePath(); tctx.clip();
       tctx.drawImage(sheetCanvas, 0, 0, sheetW, sheetH);
-
       tctx.lineCap = "round"; tctx.lineJoin = "round";
       for (let i = 0; i < V.length; i++) {
         if (!V[i].torn) continue;
         const a = V[i], b = V[(i + 1) % V.length];
-        tctx.strokeStyle = "rgba(218, 174, 190, 0.55)"; tctx.lineWidth = 8.5;
-        tctx.beginPath(); tctx.moveTo(a.x, a.y); tctx.lineTo(b.x, b.y); tctx.stroke();
-        tctx.strokeStyle = "#ffffff"; tctx.lineWidth = 5.4;
-        tctx.beginPath(); tctx.moveTo(a.x, a.y); tctx.lineTo(b.x, b.y); tctx.stroke();
+        tctx.strokeStyle = "rgba(196, 168, 178, 0.55)"; tctx.lineWidth = 8.5; tctx.beginPath(); tctx.moveTo(a.x, a.y); tctx.lineTo(b.x, b.y); tctx.stroke();
+        tctx.strokeStyle = "#ffffff"; tctx.lineWidth = 5.4; tctx.beginPath(); tctx.moveTo(a.x, a.y); tctx.lineTo(b.x, b.y); tctx.stroke();
       }
-      tctx.restore();
-      tctx.restore();
+      tctx.restore(); tctx.restore();
     }
-
     function startTearLoop() {
       if (tearRaf) cancelAnimationFrame(tearRaf);
       function frame(t) {
@@ -3180,75 +2396,66 @@
           if (!activeGrab || activeGrab.pieceId !== p.id) {
             p.tx += p.vx; p.ty += p.vy; p.rot += p.vrot;
             if (p.falling) {
-              p.vy = Math.min(2.6, p.vy + 0.045);
-              p.vx = p.vx * 0.96 + Math.sin(t * 0.004 + p.swayPhase) * 0.09;
+              p.vy = Math.min(2.6, p.vy + 0.045); p.vx = p.vx * 0.96 + Math.sin(t * 0.004 + p.swayPhase) * 0.09;
               p.vrot = p.vrot * 0.96 + Math.cos(t * 0.0032 + p.swayPhase) * 0.0009;
               if (p.ty > window.innerHeight + sheetH * 0.5) p.opacity = Math.max(0, p.opacity - 0.03);
             } else { p.vx *= 0.89; p.vy *= 0.89; p.vrot *= 0.89; }
           }
-          drawPiece(p);
-          if (p.opacity <= 0.01) pieces.splice(i, 1);
+          drawPiece(p); if (p.opacity <= 0.01) pieces.splice(i, 1);
         }
         if (activeTear && activeTear.worldPts.length > 1) {
           const pts = activeTear.worldPts;
           tctx.save(); tctx.lineCap = "round"; tctx.lineJoin = "round";
-          tctx.strokeStyle = "rgba(140, 29, 67, 0.35)"; tctx.lineWidth = 5.5;
+          tctx.strokeStyle = "rgba(110, 59, 74, 0.35)"; tctx.lineWidth = 5.5;
           tctx.beginPath(); pts.forEach((pt, i) => (i === 0 ? tctx.moveTo(pt.x, pt.y) : tctx.lineTo(pt.x, pt.y))); tctx.stroke();
           tctx.strokeStyle = "#ffffff"; tctx.lineWidth = 2.8; tctx.setLineDash([4, 2]);
           tctx.beginPath(); pts.forEach((pt, i) => (i === 0 ? tctx.moveTo(pt.x, pt.y) : tctx.lineTo(pt.x, pt.y))); tctx.stroke();
           tctx.restore();
         }
         for (let i = particles.length - 1; i >= 0; i--) {
-          const f = particles[i];
-          f.x += f.vx; f.y += f.vy; f.vy += 0.055; f.vx *= 0.97; f.rot += f.vrot; f.life -= f.decay;
+          const f = particles[i]; f.x += f.vx; f.y += f.vy; f.vy += 0.055; f.vx *= 0.97; f.rot += f.vrot; f.life -= f.decay;
           if (f.life <= 0) { particles.splice(i, 1); continue; }
           tctx.save(); tctx.translate(f.x, f.y); tctx.rotate(f.rot);
           tctx.fillStyle = `rgba(255,255,255,${f.life})`; tctx.fillRect(-f.w / 2, -f.h / 2, f.w, f.h); tctx.restore();
         }
-        if (!pieces.length) tearHintPill.textContent = "All pieces drifted away — tap Restore to read or tear again";
+        if (!pieces.length) tearHintPill.textContent = "碎片已散落，点击还原重新查看";
         tearRaf = requestAnimationFrame(frame);
       }
       tearRaf = requestAnimationFrame(frame);
     }
 
     /* =========================================================================
-       REPLAY / RESET
+       重置流程
        ========================================================================= */
     function resetExperience() {
       clearTimers(); sound.stopTear();
       if (boxAnimId) { cancelAnimationFrame(boxAnimId); boxAnimId = null; }
       if (tearRaf) { cancelAnimationFrame(tearRaf); tearRaf = null; }
       boxUnlocked = false; lockFoundOnce = false; enteredPin = "";
-      envFlipped = false; envOpened = false; pullDragging = false; pullProgressPx = 0;
-      heartBursts = [];
+      envFlipped = false; envOpened = false; pullDragging = false; pullPct = 0; heartBursts = [];
       pinBackdrop.classList.remove("open");
       boxScene.classList.remove("active", "receded");
       boxCarrier.classList.remove("sink-away"); boxCarrier.style.transform = ""; boxCarrier.style.opacity = "";
-      boxCube.classList.remove("lid-open");
-      lockPlate.classList.remove("found", "unlocked");
+      boxCube.classList.remove("lid-open"); lockPlate.classList.remove("found", "unlocked");
       lockPlate.querySelectorAll(".lock-digits-preview span").forEach(sp => sp.textContent = "•");
       envScene.classList.remove("active"); envCarrier.style.transform = ""; envCarrier.style.opacity = "";
       envFlipper.classList.remove("flipped"); envFlapWrap.classList.remove("open");
       waxSeal.classList.remove("broken", "ready");
       miniLetter.classList.remove("draggable", "dragging");
-      miniLetter.style.transition = ""; miniLetter.style.transform = "translateY(0px)";
-      pullGuide.classList.remove("visible");
-      letterOverlay.classList.remove("visible");
-      readTearBtn.classList.remove("visible");
-      scrollCue.classList.remove("visible");
+      miniLetter.style.transition = ""; miniLetter.style.transform = "translateY(0%)";
+      pullGuide.classList.remove("visible"); letterOverlay.classList.remove("visible");
+      readTearBtn.classList.remove("visible"); scrollCue.classList.remove("visible");
       readProgress.style.width = "0%";
-      tearStage.classList.remove("active");
-      tearToolbar.classList.remove("visible");
-      tearHintPill.classList.remove("visible");
+      tearStage.classList.remove("active"); tearToolbar.classList.remove("visible"); tearHintPill.classList.remove("visible");
       if (hintShown) {
-        pinHintBar.innerHTML = `<button class="pin-hint-toggle" id="pinHintToggle2">Need a hint?</button>`;
+        pinHintBar.innerHTML = `<button class="pin-hint-toggle" id="pinHintToggle2">需要提示？</button>`;
         document.getElementById("pinHintToggle2").addEventListener("click", () => { pinHintBar.textContent = CONFIG.pinHint; });
         hintShown = false;
       }
-      startRoseSequence();
+      startBouquetSequence();
     }
 
-    startRoseSequence();
+    startBouquetSequence();
   </script>
 </body>
 </html>
